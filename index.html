@@ -3,89 +3,208 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#1a73e8" />
-  <title>Job Hunter · Finance &amp; Asset Servicing</title>
+  <meta name="theme-color" content="#275df5" />
+  <title>Job Hunter · Finance &amp; Asset Servicing Jobs</title>
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231a73e8'/><text x='50' y='67' font-size='54' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'>J</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23275df5'/><text x='50' y='67' font-size='54' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'>J</text></svg>" />
   <style>
     :root {
-      --bg: #f4f7fb;
+      --bg: #f8f9fc;
       --surface: #ffffff;
-      --text: #111827;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --primary: #1a73e8;
-      --primary-hover: #1557b0;
-      --chip-bg: #eef2f7;
-      --green-bg: #dcfce7;
-      --green-fg: #166534;
-      --blue-bg: #dbeafe;
-      --blue-fg: #1e40af;
-      --amber-bg: #fef3c7;
-      --amber-fg: #92400e;
-      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --surface-soft: #f3f5fa;
+      --text: #121224;
+      --text-secondary: #474d6a;
+      --muted: #717b9e;
+      --border: #e7ebf3;
+      --brand: #275df5;
+      --brand-dark: #1d48c4;
+      --brand-soft: #edf2ff;
+      --cta: #f05537;
+      --cta-dark: #d9462a;
+      --green-bg: #e7f8ee;
+      --green-fg: #137a3f;
+      --blue-bg: #edf2ff;
+      --blue-fg: #275df5;
+      --amber-bg: #fff4e0;
+      --amber-fg: #9a5700;
+      --shadow: 0 2px 10px rgba(18, 18, 36, 0.05);
+      --shadow-lg: 0 8px 30px rgba(18, 18, 36, 0.14);
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0f172a;
-        --surface: #1e293b;
-        --text: #f8fafc;
-        --muted: #94a3b8;
-        --border: #334155;
-        --primary: #60a5fa;
-        --primary-hover: #3b82f6;
-        --chip-bg: #334155;
-        --green-bg: #14532d;
-        --green-fg: #86efac;
-        --blue-bg: #1e3a8a;
-        --blue-fg: #bfdbfe;
-        --amber-bg: #78350f;
-        --amber-fg: #fde68a;
-        --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+        --bg: #0f1420;
+        --surface: #182032;
+        --surface-soft: #202a40;
+        --text: #f3f6fc;
+        --text-secondary: #c3cde0;
+        --muted: #8b98b5;
+        --border: #2a354f;
+        --brand: #5b8cff;
+        --brand-dark: #4174f5;
+        --brand-soft: #1d2b4f;
+        --cta: #ff6a4d;
+        --cta-dark: #f05537;
+        --green-bg: #133524;
+        --green-fg: #6ee7a0;
+        --blue-bg: #1d2b4f;
+        --blue-fg: #93b4ff;
+        --amber-bg: #3b2a0e;
+        --amber-fg: #fcd34d;
+        --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+        --shadow-lg: 0 -8px 32px rgba(0, 0, 0, 0.55);
       }
     }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; }
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 48px;
+      padding-bottom: calc(82px + env(safe-area-inset-bottom));
       line-height: 1.45;
     }
+
+    /* Naukri-style Sticky Header */
     header {
-      background: var(--primary);
-      color: #fff;
-      padding: 18px 16px 16px;
       position: sticky;
       top: 0;
-      z-index: 20;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(18, 18, 36, 0.04);
     }
     .header-inner {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
+      padding: 12px 14px 10px;
+    }
+    .brand-row {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #275df5, #4f7cff);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      box-shadow: 0 2px 6px rgba(39, 93, 245, 0.3);
+    }
+    .brand-text h1 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .brand-text .sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .refresh-btn {
-      border: 1px solid rgba(255,255,255,0.45);
-      background: rgba(255,255,255,0.16);
-      color: #fff;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--brand);
       border-radius: 999px;
       padding: 7px 12px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
       touch-action: manipulation;
       flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
-    .refresh-btn:active { background: rgba(255,255,255,0.3); }
-    header h1 { margin: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
-    header .sub { font-size: 0.82rem; opacity: 0.92; margin-top: 3px; }
-    .container { max-width: 720px; margin: 0 auto; padding: 14px 12px; }
+    .refresh-btn:active { background: var(--brand-soft); }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+    .search-box {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .search-box:focus {
+      border-color: var(--brand);
+      background: var(--surface);
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 12px 12px 8px;
+    }
+
+    /* Status Banner */
+    .status-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: var(--green-bg);
+      color: var(--green-fg);
+      border: 1px solid rgba(19, 122, 63, 0.15);
+    }
+    .status-banner.warn {
+      background: var(--amber-bg);
+      color: var(--amber-fg);
+      border-color: rgba(154, 87, 0, 0.2);
+    }
+    .status-banner.show { display: flex; }
+    .status-banner button {
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 6px;
+      flex: 0 0 auto;
+      touch-action: manipulation;
+    }
+
+    /* KPI Bar */
     .stats {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -95,31 +214,31 @@
     .stat {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 10px 6px;
       text-align: center;
       box-shadow: var(--shadow);
     }
-    .stat .num { font-size: 1.2rem; font-weight: 700; color: var(--primary); }
-    .stat .lbl { font-size: 0.72rem; color: var(--muted); }
-    .search-box {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.95rem;
-      margin-bottom: 10px;
-      outline: none;
+    .stat .num {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--brand);
+      line-height: 1.15;
     }
-    .search-box:focus { border-color: var(--primary); }
+    .stat .lbl {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Filter Chips Row */
     .chips {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 8px;
+      padding: 2px 0 10px;
+      margin-bottom: 6px;
       scrollbar-width: none;
     }
     .chips::-webkit-scrollbar { display: none; }
@@ -127,40 +246,58 @@
       flex: 0 0 auto;
       border: 1px solid var(--border);
       background: var(--surface);
-      color: var(--text);
+      color: var(--text-secondary);
       border-radius: 999px;
-      padding: 9px 14px;
-      font-size: 0.84rem;
+      padding: 7px 14px;
+      font-size: 0.81rem;
       font-weight: 600;
       cursor: pointer;
       touch-action: manipulation;
+      transition: all 0.12s ease;
     }
-    .chip:active { opacity: 0.75; }
+    .chip:active { transform: scale(0.97); }
     .chip.active {
-      background: var(--primary);
+      background: var(--brand);
       color: #fff;
-      border-color: var(--primary);
+      border-color: var(--brand);
+      box-shadow: 0 2px 6px rgba(39, 93, 245, 0.25);
     }
+
+    /* 1-Tap Live Trackers Card */
     .live-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       margin-bottom: 14px;
       box-shadow: var(--shadow);
       overflow: hidden;
     }
     .live-card summary {
-      padding: 14px;
+      padding: 13px 14px;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
+      color: var(--text);
       cursor: pointer;
       list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       touch-action: manipulation;
     }
+    .live-card summary::-webkit-details-marker { display: none; }
+    .live-card summary::after {
+      content: "▾";
+      color: var(--brand);
+      font-size: 1rem;
+      transition: transform 0.2s ease;
+    }
+    .live-card[open] summary::after { transform: rotate(180deg); }
     .live-links {
       display: grid;
       gap: 8px;
       padding: 0 14px 14px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
     }
     .live-link {
       display: flex;
@@ -169,181 +306,311 @@
       min-height: 46px;
       text-decoration: none;
       color: var(--text);
-      background: var(--bg);
+      background: var(--surface-soft);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 13px;
-      font-size: 0.86rem;
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 0.84rem;
       font-weight: 600;
       touch-action: manipulation;
     }
-    .live-link:active { border-color: var(--primary); background: var(--blue-bg); }
-    .live-link span { color: var(--primary); font-weight: 700; flex: 0 0 auto; margin-left: 8px; }
+    .live-link:active { border-color: var(--brand); background: var(--brand-soft); }
+    .live-link .go {
+      color: var(--brand);
+      font-weight: 700;
+      font-size: 0.8rem;
+      flex: 0 0 auto;
+      margin-left: 10px;
+    }
+
+    .results-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+      padding: 0 2px 8px;
+    }
+
+    /* Naukri-style Job Card */
     .job-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 14px;
+      padding: 15px 14px 13px;
       margin-bottom: 12px;
       box-shadow: var(--shadow);
+      transition: border-color 0.15s ease;
     }
-    .job-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .job-title { font-size: 1rem; font-weight: 700; margin: 0 0 3px; }
-    .job-company { font-size: 0.88rem; color: var(--muted); margin: 0; font-weight: 500; }
-    .badge {
+    .job-card:active { border-color: var(--brand); }
+    .job-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+    .co-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      letter-spacing: 0.02em;
+    }
+    .job-head-main {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .job-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 2px;
+      line-height: 1.3;
+    }
+    .job-company {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .match-pill {
       flex: 0 0 auto;
       padding: 4px 9px;
       border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
+      font-size: 0.74rem;
+      font-weight: 800;
+      white-space: nowrap;
     }
     .badge-high { background: var(--green-bg); color: var(--green-fg); }
     .badge-mid { background: var(--blue-bg); color: var(--blue-fg); }
     .badge-low { background: var(--amber-bg); color: var(--amber-fg); }
-    .meta {
+
+    /* Naukri-style icon metadata row */
+    .naukri-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 6px 14px;
       margin: 10px 0 8px;
-      font-size: 0.76rem;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      font-weight: 500;
     }
-    .tag {
-      background: var(--chip-bg);
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-    .note { font-size: 0.84rem; color: var(--muted); margin: 0 0 12px; }
-    .actions {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    .sub-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
-    }
-    .btn {
+    .naukri-meta span {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      padding: 10px 10px;
-      border-radius: 10px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      text-decoration: none;
+      gap: 4px;
+    }
+
+    .note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 0 0 9px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 11px;
+    }
+    .tag {
+      background: var(--surface-soft);
+      color: var(--text-secondary);
       border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-active-saved { background: var(--amber-bg); color: var(--amber-fg); border-color: transparent; }
-    .btn-active-applied { background: var(--green-bg); color: var(--green-fg); border-color: transparent; }
-    .status-banner {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 14px;
-      margin: 0 0 12px;
-      border-radius: 12px;
-      font-size: 0.85rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
       font-weight: 600;
-      background: var(--green-bg);
-      color: var(--green-fg);
-      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
     }
-    .status-banner.warn {
-      background: var(--amber-bg);
-      color: var(--amber-fg);
-    }
-    .status-banner.show { display: flex; }
-    .status-banner button {
-      border: none;
-      background: transparent;
-      color: inherit;
-      font-size: 1.15rem;
-      line-height: 1;
-      cursor: pointer;
-      padding: 2px 6px;
-      flex: 0 0 auto;
-      touch-action: manipulation;
+    .tag-source {
+      background: var(--brand-soft);
+      color: var(--brand);
+      border-color: transparent;
+      font-weight: 700;
     }
     .badge-changed {
       background: var(--amber-bg);
       color: var(--amber-fg);
       padding: 3px 9px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
     }
-    .jd-md h3, .jd-md h4 { margin: 12px 0 6px; font-size: 0.95rem; }
-    .jd-md p { margin: 0 0 10px; }
-    .jd-md ul { margin: 0 0 10px; padding-left: 18px; }
-    .jd-md li { margin-bottom: 4px; }
-    .jd-md hr { border: none; border-top: 1px solid var(--border); margin: 12px 0; }
+
+    /* Card Action Rows */
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .card-sub-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 7px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 9px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-apply {
+      background: var(--cta);
+      color: #fff;
+      border-color: var(--cta);
+      box-shadow: 0 2px 6px rgba(240, 85, 55, 0.25);
+    }
+    .btn-apply:hover { background: var(--cta-dark); border-color: var(--cta-dark); }
+    .btn-brand-outline {
+      color: var(--brand);
+      border-color: var(--brand);
+      background: var(--brand-soft);
+    }
+    .btn-ghost {
+      border-color: transparent;
+      background: var(--surface-soft);
+      font-size: 0.78rem;
+      padding: 8px 6px;
+    }
+    .btn-active-saved {
+      background: var(--amber-bg);
+      color: var(--amber-fg);
+      border-color: transparent;
+    }
+    .btn-active-applied {
+      background: var(--green-bg);
+      color: var(--green-fg);
+      border-color: transparent;
+    }
+
     .empty {
       text-align: center;
       color: var(--muted);
       padding: 36px 16px;
       background: var(--surface);
-      border-radius: 14px;
+      border-radius: 16px;
       border: 1px dashed var(--border);
+      font-size: 0.9rem;
     }
-    /* JD Viewer Bottom Sheet */
+
+    /* Fixed Naukri-style Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -2px 10px rgba(18, 18, 36, 0.06);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .bottom-nav-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 9px 4px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .nav-btn .ico { font-size: 1.15rem; line-height: 1; }
+    .nav-btn.active { color: var(--brand); }
+
+    /* Full JD Bottom-Sheet Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(18, 18, 36, 0.58);
       display: none;
       align-items: flex-end;
       justify-content: center;
       z-index: 60;
-      padding: 0;
     }
     .modal-backdrop.open { display: flex; }
     .modal-sheet {
       width: 100%;
-      max-width: 720px;
-      max-height: 85vh;
+      max-width: 760px;
+      max-height: 88vh;
       background: var(--surface);
       color: var(--text);
-      border-radius: 20px 20px 0 0;
+      border-radius: 22px 22px 0 0;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      box-shadow: 0 -8px 30px rgba(0,0,0,0.2);
+      box-shadow: var(--shadow-lg);
+    }
+    .drag-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border);
+      margin: 8px auto 0;
+      flex: 0 0 auto;
     }
     .modal-header {
-      padding: 14px 16px 12px;
+      padding: 12px 16px;
       border-bottom: 1px solid var(--border);
       display: flex;
-      justify-content: space-between;
       align-items: flex-start;
-      gap: 10px;
+      gap: 11px;
     }
-    .modal-title { margin: 0; font-size: 1.05rem; font-weight: 700; }
-    .modal-sub { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted); }
+    .modal-header-text { flex: 1 1 auto; min-width: 0; }
+    .modal-title { margin: 0; font-size: 1.04rem; font-weight: 800; line-height: 1.3; }
+    .modal-sub { margin: 2px 0 0; font-size: 0.84rem; color: var(--text-secondary); font-weight: 600; }
     .modal-close {
       border: none;
-      background: var(--chip-bg);
+      background: var(--surface-soft);
       color: var(--text);
       width: 34px;
       height: 34px;
       border-radius: 999px;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       line-height: 1;
       cursor: pointer;
       flex: 0 0 auto;
+      touch-action: manipulation;
     }
     .modal-body {
       padding: 14px 16px;
@@ -358,50 +625,76 @@
       flex-wrap: wrap;
       gap: 6px;
       margin-bottom: 12px;
-      font-size: 0.76rem;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
     }
+    .jd-md h3, .jd-md h4 {
+      margin: 14px 0 6px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .jd-md h3:first-child, .jd-md h4:first-child { margin-top: 2px; }
+    .jd-md p { margin: 0 0 10px; color: var(--text-secondary); }
+    .jd-md ul { margin: 0 0 10px; padding-left: 18px; color: var(--text-secondary); }
+    .jd-md li { margin-bottom: 5px; }
+    .jd-md strong { color: var(--text); }
+    .jd-md hr { border: none; border-top: 1px solid var(--border); margin: 12px 0; }
     .modal-footer {
       padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: 1.2fr 1fr;
+      grid-template-columns: 1.25fr 1fr;
       gap: 8px;
       background: var(--surface);
     }
+
     #toast {
       position: fixed;
-      bottom: 20px;
+      bottom: calc(74px + env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%);
-      background: #111827;
+      background: #121224;
       color: #fff;
       padding: 10px 18px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 600;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease;
       z-index: 80;
       white-space: nowrap;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
     }
     #toast.show { opacity: 1; }
+
     footer {
       text-align: center;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--muted);
-      margin-top: 18px;
+      margin-top: 14px;
+      padding: 0 12px;
     }
   </style>
 </head>
 <body>
   <header>
     <div class="header-inner">
-      <div>
-        <h1>Job Hunter</h1>
-        <div class="sub" id="updatedAt">Loading latest matches...</div>
+      <div class="brand-row">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">J</div>
+          <div class="brand-text">
+            <h1>Job Hunter</h1>
+            <div class="sub" id="updatedAt">Loading latest matches...</div>
+          </div>
+        </div>
+        <button type="button" class="refresh-btn" id="refreshBtn" aria-label="Refresh jobs">↻ Refresh</button>
       </div>
-      <button type="button" class="refresh-btn" id="refreshBtn" aria-label="Refresh jobs">↻ Refresh</button>
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="searchBox" class="search-box" type="search" placeholder="Search jobs, skills, companies, cities..." />
+      </div>
     </div>
   </header>
 
@@ -410,6 +703,7 @@
       <span id="statusBannerText"></span>
       <button type="button" id="statusBannerClose" aria-label="Dismiss">×</button>
     </div>
+
     <div class="stats">
       <div class="stat"><div class="num" id="statTotal">0</div><div class="lbl">Jobs</div></div>
       <div class="stat"><div class="num" id="statHigh">0</div><div class="lbl">80%+ Fit</div></div>
@@ -417,48 +711,63 @@
       <div class="stat"><div class="num" id="statApplied">0</div><div class="lbl">Applied</div></div>
     </div>
 
-    <input id="searchBox" class="search-box" type="search" placeholder="Search company, title, or city..." />
-
     <div class="chips" id="chipBar">
-      <button class="chip active" data-filter="all">All</button>
-      <button class="chip" data-filter="high">80%+ Match</button>
-      <button class="chip" data-filter="pune">Pune</button>
-      <button class="chip" data-filter="ncr">Delhi NCR</button>
-      <button class="chip" data-filter="naukri">Naukri</button>
-      <button class="chip" data-filter="linkedin">LinkedIn</button>
-      <button class="chip" data-filter="company">Company Sites</button>
-      <button class="chip" data-filter="saved">Saved</button>
-      <button class="chip" data-filter="applied">Applied</button>
+      <button type="button" class="chip active" data-filter="all">All</button>
+      <button type="button" class="chip" data-filter="high">80%+ Match</button>
+      <button type="button" class="chip" data-filter="ncr">Delhi NCR</button>
+      <button type="button" class="chip" data-filter="pune">Pune</button>
+      <button type="button" class="chip" data-filter="naukri">Naukri</button>
+      <button type="button" class="chip" data-filter="linkedin">LinkedIn</button>
+      <button type="button" class="chip" data-filter="company">Company Sites</button>
+      <button type="button" class="chip" data-filter="saved">Saved</button>
+      <button type="button" class="chip" data-filter="applied">Applied</button>
     </div>
 
-    <details class="live-card">
+    <details class="live-card" id="liveTrackersCard">
       <summary>⚡ 1-Tap Live Trackers (Past 24h on Naukri &amp; LinkedIn)</summary>
       <div class="live-links" id="liveLinks"></div>
     </details>
 
+    <div class="results-bar">
+      <span id="resultsCount">Showing jobs...</span>
+      <span>Sorted by Match %</span>
+    </div>
+
     <div id="jobsList"></div>
 
     <footer>
-      Auto-updated by GitHub Actions · Saved &amp; Applied marks stay private on your phone.
+      Direct-payroll &amp; MBA-eligible roles only · Indeed excluded · Auto-updated by GitHub Actions.<br />
+      Your Saved &amp; Applied marks stay private on your device.
     </footer>
   </main>
 
+  <nav class="bottom-nav" aria-label="Primary">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-btn active" data-nav="all"><span class="ico">💼</span>Jobs</button>
+      <button type="button" class="nav-btn" data-nav="saved"><span class="ico">☆</span>Saved</button>
+      <button type="button" class="nav-btn" data-nav="applied"><span class="ico">✓</span>Applied</button>
+      <button type="button" class="nav-btn" data-nav="live"><span class="ico">⚡</span>Live 24h</button>
+    </div>
+  </nav>
+
   <div id="jdModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="jdTitle">
     <div class="modal-sheet">
+      <div class="drag-handle" aria-hidden="true"></div>
       <div class="modal-header">
-        <div>
+        <div id="jdAvatar" class="co-avatar"></div>
+        <div class="modal-header-text">
           <h2 id="jdTitle" class="modal-title">Job Description</h2>
           <p id="jdSub" class="modal-sub"></p>
         </div>
-        <button id="jdClose" class="modal-close" aria-label="Close">×</button>
+        <button type="button" id="jdClose" class="modal-close" aria-label="Close">×</button>
       </div>
       <div class="modal-body">
         <div id="jdMeta" class="modal-meta"></div>
-        <div id="jdText"></div>
+        <div id="jdText" class="jd-md"></div>
       </div>
       <div class="modal-footer">
-        <a id="jdApply" class="btn btn-primary" href="#" target="_blank" rel="noopener">Apply Now ↗</a>
-        <button id="jdCopy" class="btn">Copy JD for Gemini</button>
+        <a id="jdApply" class="btn btn-apply" href="#" target="_blank" rel="noopener">Apply Now ↗</a>
+        <button type="button" id="jdCopy" class="btn btn-brand-outline">Copy JD for Gemini</button>
       </div>
     </div>
   </div>
@@ -467,9 +776,19 @@
 
   <script>
     const STATE_KEY = "job_hunter_status_v1";
+    const AVATAR_PALETTE = [
+      ["#edf2ff", "#275df5"],
+      ["#e7f8ee", "#137a3f"],
+      ["#fff1ee", "#d9462a"],
+      ["#f3e8ff", "#7e22ce"],
+      ["#fff4e0", "#9a5700"],
+      ["#e0f2fe", "#0369a1"],
+    ];
+
     let allJobs = [];
     let currentFilter = "all";
     let activeJdJob = null;
+    let bannerTimer = null;
 
     function loadState() {
       try { return JSON.parse(localStorage.getItem(STATE_KEY) || "{}"); }
@@ -490,9 +809,9 @@
       setTimeout(() => el.classList.remove("show"), 1800);
     }
     function badgeClass(score) {
-      if (score >= 85) return "badge badge-high";
-      if (score >= 70) return "badge badge-mid";
-      return "badge badge-low";
+      if (score >= 85) return "badge-high";
+      if (score >= 70) return "badge-mid";
+      return "badge-low";
     }
     function escapeHtml(s) {
       return String(s || "").replace(/[&<>"']/g, m => ({
@@ -509,10 +828,43 @@
         .trim();
       return cleaned.toLowerCase() === "nan" ? "" : cleaned;
     }
+    function companyInitials(name) {
+      const clean = String(name || "Co").replace(/[^a-zA-Z0-9\s]/g, " ").trim();
+      const parts = clean.split(/\s+/).filter(Boolean);
+      if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+      return (clean.slice(0, 2) || "JH").toUpperCase();
+    }
+    function avatarColors(name) {
+      let hash = 0;
+      const s = String(name || "");
+      for (let i = 0; i < s.length; i++) hash = ((hash << 5) - hash) + s.charCodeAt(i);
+      return AVATAR_PALETTE[Math.abs(hash) % AVATAR_PALETTE.length];
+    }
+    function extractExp(job) {
+      const text = `${job.jd || ""} ${job.note || ""}`;
+      const m = text.match(/(\d+\s*[-–to]+\s*\d+\s*(?:yrs?|years?)|\d+\+\s*(?:yrs?|years?))/i);
+      return m ? m[1].replace(/years?/i, "yrs").replace(/\s+/g, " ").trim() : "";
+    }
+    function extractCtc(job) {
+      const text = `${job.jd || ""} ${job.note || ""}`;
+      const m = text.match(/(₹\s*[\d.]+\s*L?\s*[-–]\s*₹?\s*[\d.]+\s*(?:LPA|L\/yr|L))/i);
+      return m ? m[1].replace(/\s+/g, " ").trim() : "";
+    }
+    function extractSkills(job) {
+      const jd = String(job.jd || "");
+      const skills = [];
+      const re = /`([^`\n]{2,26})`/g;
+      let m;
+      while ((m = re.exec(jd)) !== null && skills.length < 4) {
+        const val = m[1].trim();
+        if (val && !skills.includes(val)) skills.push(val);
+      }
+      return skills;
+    }
     function formatInlineMd(escapedLine) {
       return escapedLine
-        .replace(/`([^`\n]+)`\s*,\s*/g, `<span class="tag" style="display:inline-block;margin:2px 4px 2px 0">$1</span> `)
-        .replace(/`([^`\n]+)`/g, `<span class="tag" style="display:inline-block;margin:2px 4px 2px 0">$1</span>`)
+        .replace(/`([^`\n]+)`\s*,\s*/g, `<span class="tag" style="margin:2px 4px 2px 0">$1</span>`)
+        .replace(/`([^`\n]+)`/g, `<span class="tag" style="margin:2px 4px 2px 0">$1</span>`)
         .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
         .replace(/__(.+?)__/g, "<strong>$1</strong>")
         .replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
@@ -579,21 +931,18 @@
       if (!st || !st.applied || !st.appliedSnapshot || !st.appliedSnapshot.fingerprint) return false;
       return st.appliedSnapshot.fingerprint !== jobFingerprint(job);
     }
-    let bannerTimer = null;
     function showBanner(msg, isWarn) {
       const el = document.getElementById("statusBanner");
-      const txt = document.getElementById("statusBannerText");
-      txt.textContent = msg;
+      document.getElementById("statusBannerText").textContent = msg;
       el.classList.toggle("warn", !!isWarn);
       el.classList.add("show");
       if (bannerTimer) clearTimeout(bannerTimer);
-      if (!isWarn) {
-        bannerTimer = setTimeout(() => el.classList.remove("show"), 5000);
-      }
+      if (!isWarn) bannerTimer = setTimeout(() => el.classList.remove("show"), 5000);
     }
     document.getElementById("statusBannerClose").addEventListener("click", () => {
       document.getElementById("statusBanner").classList.remove("show");
     });
+
     function copyPrompt(job) {
       const parts = [
         `Write a short, confident 5-line application email / LinkedIn message for the role below using my CV.`,
@@ -630,30 +979,36 @@
         fallbackCopy();
       }
     }
+
     function openJd(job) {
       activeJdJob = job;
       const st = loadState()[job.id] || {};
       const src = getSourceLabel(job);
       const changed = isChangedAfterApply(job, st);
+      const [bg, fg] = avatarColors(job.company);
+      const av = document.getElementById("jdAvatar");
+      av.textContent = companyInitials(job.company);
+      av.style.background = bg;
+      av.style.color = fg;
+
       document.getElementById("jdTitle").textContent = job.title || "Job Description";
       document.getElementById("jdSub").textContent = job.company || "";
       document.getElementById("jdMeta").innerHTML = `
-        <span class="${badgeClass(job.match || 0)}">${job.match || 0}% Match</span>
+        <span class="match-pill ${badgeClass(job.match || 0)}">${job.match || 0}% Match</span>
         <span class="tag">📍 ${escapeHtml(job.location)}</span>
-        <span class="tag">${escapeHtml(src)}</span>
+        <span class="tag tag-source">${escapeHtml(src)}</span>
         <span class="tag">🕒 ${escapeHtml(job.date)}</span>
         ${changed ? `<span class="badge-changed">⚠ Updated after apply</span>` : ""}
       `;
+      const noteClean = cleanText(job.note);
       const rawJd = job.jd && job.jd.trim()
         ? job.jd
-        : (job.note
-          ? `${job.note}\n\n*(Full JD isn't stored for this link yet — tap "${applyButtonText(src)}" to read the complete posting.)*`
+        : (noteClean
+          ? `${noteClean}\n\n*(Full JD isn't stored for this link yet — tap "${applyButtonText(src)}" to read the complete posting.)*`
           : `No saved description yet — tap "${applyButtonText(src)}" to read the full posting directly.`);
-      const jdEl = document.getElementById("jdText");
-      jdEl.className = "jd-md";
-      jdEl.innerHTML = renderMarkdown(rawJd);
+      document.getElementById("jdText").innerHTML = renderMarkdown(rawJd);
       const applyBtn = document.getElementById("jdApply");
-      applyBtn.href = job.url || "#";
+      applyBtn.href = safeUrl(job.url);
       applyBtn.textContent = applyButtonText(src);
       document.getElementById("jdModal").classList.add("open");
       document.body.style.overflow = "hidden";
@@ -672,6 +1027,7 @@
     document.getElementById("jdCopy").addEventListener("click", () => {
       if (activeJdJob) copyPrompt(activeJdJob);
     });
+
     function toggleStatus(job, type) {
       const id = job.id;
       const state = loadState();
@@ -699,6 +1055,18 @@
       saveState(state);
       render();
     }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll(".chip").forEach(c => {
+        c.classList.toggle("active", c.dataset.filter === filter);
+      });
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.nav === filter || (filter !== "saved" && filter !== "applied" && b.dataset.nav === "all"));
+      });
+      render();
+    }
+
     function updateStats() {
       const state = loadState();
       const savedCount = allJobs.filter(j => state[j.id]?.saved).length;
@@ -708,6 +1076,7 @@
       document.getElementById("statSaved").textContent = savedCount;
       document.getElementById("statApplied").textContent = appliedCount;
     }
+
     function render() {
       updateStats();
       const state = loadState();
@@ -730,9 +1099,12 @@
         }
       });
 
+      document.getElementById("resultsCount").textContent =
+        `Showing ${filtered.length} of ${allJobs.length} job${allJobs.length === 1 ? "" : "s"}`;
+
       const list = document.getElementById("jobsList");
       if (!filtered.length) {
-        list.innerHTML = `<div class="empty">No matching jobs in this filter yet. Try <strong>All</strong> or open the <strong>1-Tap Live Trackers</strong> above.</div>`;
+        list.innerHTML = `<div class="empty">No matching jobs in this filter yet.<br />Try <strong>All</strong> or tap <strong>⚡ Live 24h</strong> below for fresh Naukri &amp; LinkedIn posts.</div>`;
         return;
       }
 
@@ -741,31 +1113,47 @@
         const st = state[j.id] || {};
         const src = getSourceLabel(j);
         const changed = isChangedAfterApply(j, st);
+        const [avBg, avFg] = avatarColors(j.company);
+        const exp = extractExp(j);
+        const ctc = extractCtc(j);
+        const noteText = cleanText(j.note);
+        const skills = extractSkills(j);
+
         const card = document.createElement("article");
         card.className = "job-card";
         card.innerHTML = `
-          <div class="job-top">
-            <div>
+          <div class="job-head">
+            <div class="co-avatar" style="background:${avBg};color:${avFg}" aria-hidden="true">${escapeHtml(companyInitials(j.company))}</div>
+            <div class="job-head-main">
               <h2 class="job-title">${escapeHtml(j.title)}</h2>
               <p class="job-company">${escapeHtml(j.company)}</p>
             </div>
-            <span class="${badgeClass(j.match || 0)}">${j.match || 0}%</span>
+            <span class="match-pill ${badgeClass(j.match || 0)}">${j.match || 0}%</span>
           </div>
-          <div class="meta">
-            <span class="tag">📍 ${escapeHtml(j.location)}</span>
-            <span class="tag">${escapeHtml(src)}</span>
+
+          <div class="naukri-meta">
+            ${exp ? `<span>💼 ${escapeHtml(exp)}</span>` : ""}
+            ${ctc ? `<span>${escapeHtml(ctc)}</span>` : ""}
+            <span>📍 ${escapeHtml(j.location)}</span>
+          </div>
+
+          ${noteText ? `<p class="note">${escapeHtml(noteText)}</p>` : ""}
+
+          <div class="card-tags">
+            <span class="tag tag-source">${escapeHtml(src)}</span>
             <span class="tag">🕒 ${escapeHtml(j.date)}</span>
             ${changed ? `<span class="badge-changed">⚠ Updated after apply</span>` : ""}
+            ${skills.map(sk => `<span class="tag">${escapeHtml(sk)}</span>`).join("")}
           </div>
-          ${(() => { const noteText = cleanText(j.note); return noteText ? `<p class="note">${escapeHtml(noteText)}</p>` : ""; })()}
-          <div class="actions">
-            <a class="btn btn-primary" href="${escapeHtml(safeUrl(j.url))}" target="_blank" rel="noopener">${escapeHtml(applyButtonText(src))}</a>
-            <button type="button" class="btn" data-copy>Copy for Gemini</button>
+
+          <div class="card-actions">
+            <a class="btn btn-apply" href="${escapeHtml(safeUrl(j.url))}" target="_blank" rel="noopener">${escapeHtml(applyButtonText(src))}</a>
+            <button type="button" class="btn btn-brand-outline" data-jd>View JD</button>
           </div>
-          <div class="sub-actions">
-            <button type="button" class="btn" data-jd>View JD</button>
-            <button type="button" class="btn ${st.saved ? "btn-active-saved" : ""}" data-save>${st.saved ? "★ Saved" : "☆ Save"}</button>
-            <button type="button" class="btn ${st.applied ? "btn-active-applied" : ""}" data-apply>${st.applied ? "✓ Applied" : "Applied"}</button>
+          <div class="card-sub-actions">
+            <button type="button" class="btn btn-ghost" data-copy>Copy</button>
+            <button type="button" class="btn btn-ghost ${st.saved ? "btn-active-saved" : ""}" data-save>${st.saved ? "★ Saved" : "☆ Save"}</button>
+            <button type="button" class="btn btn-ghost ${st.applied ? "btn-active-applied" : ""}" data-apply>${st.applied ? "✓ Applied" : "Applied"}</button>
           </div>
         `;
         card.querySelector("[data-copy]").addEventListener("click", () => copyPrompt(j));
@@ -779,10 +1167,20 @@
     document.getElementById("chipBar").addEventListener("click", e => {
       const btn = e.target.closest(".chip");
       if (!btn) return;
-      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-      btn.classList.add("active");
-      currentFilter = btn.dataset.filter;
-      render();
+      setFilter(btn.dataset.filter);
+    });
+    document.querySelector(".bottom-nav").addEventListener("click", e => {
+      const btn = e.target.closest(".nav-btn");
+      if (!btn) return;
+      const target = btn.dataset.nav;
+      if (target === "live") {
+        const card = document.getElementById("liveTrackersCard");
+        card.open = true;
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      setFilter(target);
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
     document.getElementById("searchBox").addEventListener("input", render);
 
@@ -803,7 +1201,7 @@
         })
         .sort((a, b) => (b.match || 0) - (a.match || 0));
       document.getElementById("updatedAt").textContent =
-        `Pune & Delhi NCR · Updated ${data.updated_at || "recently"}`;
+        `Delhi NCR & India GCCs · Updated ${data.updated_at || "recently"}`;
       const liveWrap = document.getElementById("liveLinks");
       liveWrap.innerHTML = "";
       (data.live_trackers || []).forEach(t => {
@@ -812,7 +1210,7 @@
         a.href = safeUrl(t.url);
         a.target = "_blank";
         a.rel = "noopener";
-        a.innerHTML = `${escapeHtml(t.label)} <span>Open ↗</span>`;
+        a.innerHTML = `${escapeHtml(t.label)} <span class="go">Open ↗</span>`;
         liveWrap.appendChild(a);
       });
       render();
