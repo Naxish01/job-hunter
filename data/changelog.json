@@ -1,68 +1,59 @@
 {
-  "updated_at": "2026-12-31T18:53:45Z",
+  "updated_at": "2026-12-31T23:24:06Z",
   "new_high_matches": [
     {
-      "id": "99d19456a8fb",
-      "title": "Fund Accountant",
-      "company": "ThoughtFocus",
-      "location": "Greater Bengaluru Area",
-      "match": 98,
-      "source": "LinkedIn",
-      "url": "https://www.linkedin.com/jobs/view/4505869223"
-    },
-    {
-      "id": "54fc9143b819",
-      "title": "Tarde Lifecycle Specialist",
+      "id": "b6506442ef1f",
+      "title": "Fund Servicing Analyst",
       "company": "JPMorganChase",
       "location": "Mumbai, Maharashtra, India",
-      "match": 97,
-      "source": "LinkedIn",
-      "url": "https://www.linkedin.com/jobs/view/4507071158"
-    },
-    {
-      "id": "95303b25992d",
-      "title": "Reconciliation Senior Analyst",
-      "company": "AllianceBernstein",
-      "location": "Pune Division, Maharashtra, India",
       "match": 98,
       "source": "LinkedIn",
-      "url": "https://www.linkedin.com/jobs/view/4497417401"
+      "url": "https://www.linkedin.com/jobs/view/4507500281"
     },
     {
-      "id": "fbb92770078c",
-      "title": "Senior Associate",
-      "company": "SS&C Technologies",
-      "location": "Pune Division, Maharashtra, India",
-      "match": 98,
-      "source": "LinkedIn",
-      "url": "https://www.linkedin.com/jobs/view/4252374626"
-    },
-    {
-      "id": "fe28a17d3ac6",
-      "title": "Portfolio Compliance Analyst",
-      "company": "Franklin Templeton",
-      "location": "Mumbai Metropolitan Region",
-      "match": 98,
-      "source": "LinkedIn",
-      "url": "https://www.linkedin.com/jobs/view/4499856064"
-    },
-    {
-      "id": "9ab60f4c5322",
-      "title": "Fund Services.Senior Operations Analyst",
-      "company": "The Citco Group Limited",
+      "id": "d62f70874c90",
+      "title": "Associate - Fixed Income APAC",
+      "company": "BNP Paribas",
       "location": "Mumbai, Maharashtra, India",
       "match": 98,
       "source": "LinkedIn",
-      "url": "https://www.linkedin.com/jobs/view/4505096019"
+      "url": "https://www.linkedin.com/jobs/view/4499287194"
     },
     {
-      "id": "e380006b5a6e",
-      "title": "Associate",
-      "company": "SS&C Technologies",
-      "location": "Mumbai Metropolitan Region",
-      "match": 98,
+      "id": "19ee37b3e514",
+      "title": "trade capture",
+      "company": "Selections HR Services Private Limited",
+      "location": "Pune District, Maharashtra, India",
+      "match": 97,
       "source": "LinkedIn",
-      "url": "https://www.linkedin.com/jobs/view/4507060845"
+      "url": "https://www.linkedin.com/jobs/view/4507031254"
+    },
+    {
+      "id": "2a03cdba30ba",
+      "title": "Team Head, CA & Income Processing",
+      "company": "Avaloq",
+      "location": "Pune Division, Maharashtra, India",
+      "match": 91,
+      "source": "LinkedIn",
+      "url": "https://www.linkedin.com/jobs/view/4505082450"
+    },
+    {
+      "id": "7b8996b389e1",
+      "title": "Senior Associate - SaT - National - SaT - TCF - Capital and Debt Advisory - New Delhi",
+      "company": "EY",
+      "location": "Delhi, India",
+      "match": 89,
+      "source": "LinkedIn",
+      "url": "https://www.linkedin.com/jobs/view/4491147486"
+    },
+    {
+      "id": "eefc7d618f95",
+      "title": "Trade Lifecycle Analyst",
+      "company": "JPMorganChase",
+      "location": "Mumbai, Maharashtra, India",
+      "match": 85,
+      "source": "LinkedIn",
+      "url": "https://www.linkedin.com/jobs/view/4507008330"
     }
   ],
   "changed_jobs": []
