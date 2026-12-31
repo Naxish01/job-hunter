@@ -811,6 +811,7 @@
     <div class="chips" id="chipBar">
       <button type="button" class="chip active" data-filter="all">All</button>
       <button type="button" class="chip" data-filter="high">80%+ Match</button>
+      <button type="button" class="chip" data-filter="ib">IB / Banking</button>
       <button type="button" class="chip" data-filter="ncr">Delhi NCR</button>
       <button type="button" class="chip" data-filter="pune">Pune</button>
       <button type="button" class="chip" data-filter="naukri">Naukri</button>
@@ -1125,6 +1126,7 @@
       { label: "Bloomberg", keys: ["bloomberg"] },
       { label: "Excel / Reporting", keys: ["excel", "financial report"] },
       { label: "Corporate Actions", keys: ["corporate action"] },
+      { label: "Investment Banking", keys: ["investment banking", "ib ops", "trade lifecycle", "settlement", "collateral", "middle office"] },
       { label: "Private Markets", keys: ["private equity", "hedge fund", "alternative investment"] },
     ];
     const WATCH_GAPS = [
@@ -1630,6 +1632,7 @@
         if (q && !hay.includes(q)) return false;
         switch (currentFilter) {
           case "high": return (j.match || 0) >= 80;
+          case "ib": return /\b(investment banking|ib ops|trade|settlement|collateral|middle office|post trade|jp morgan|jpmorgan|goldman|morgan stanley|deutsche bank|barclays|hsbc|citi|saxo)\b/i.test(hay);
           case "pune": return (j.city_group || j.location || "").toLowerCase().includes("pune");
           case "ncr": return /delhi|ncr|gurugram|gurgaon|noida/i.test(j.city_group || j.location || "");
           case "naukri": return src.toLowerCase().includes("naukri");

@@ -680,6 +680,16 @@
       "label": "Naukri · Regulatory Reporting NCR (1d)",
       "source": "Naukri",
       "url": "https://www.naukri.com/regulatory-reporting-jobs-in-gurugram?jobAge=1"
+    },
+    {
+      "label": "LinkedIn Hiring Posts · IB Ops (24h)",
+      "source": "LinkedIn Post",
+      "url": "https://www.linkedin.com/search/results/content/?keywords=%22hiring%22%20%22investment%20banking%20operations%22%20(Gurugram%20OR%20Pune%20OR%20Mumbai)&datePosted=%22past-24h%22&sortBy=%22date_posted%22"
+    },
+    {
+      "label": "Naukri · Investment Banking Ops (1d)",
+      "source": "Naukri",
+      "url": "https://www.naukri.com/investment-banking-operations-jobs-in-delhi-ncr?jobAge=1"
     }
   ]
 }
