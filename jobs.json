@@ -1,0 +1,128 @@
+{
+  "updated_at": "2026-12-31 17:00 IST",
+  "jobs": [
+    {
+      "id": "citi-asset-servicing-pune",
+      "title": "Asset Servicing Intermediate Analyst / Analyst",
+      "company": "Citi",
+      "location": "Pune (Hybrid)",
+      "city_group": "Pune",
+      "source": "Company Careers",
+      "match": 92,
+      "date": "2026-12-31",
+      "url": "https://jobs.citi.com/business/custom_fields.ms_level_8/27909%20gc%20as%20income%20[l8]/287/5",
+      "note": "Strong match for mutual fund asset servicing, Bloomberg Terminal, and equity/fixed-income classification."
+    },
+    {
+      "id": "citi-fund-accounting-pune",
+      "title": "Fund Accounting Analyst (Multiple Pune Openings)",
+      "company": "Citi",
+      "location": "Pune (Hybrid)",
+      "city_group": "Pune",
+      "source": "Company Careers",
+      "match": 90,
+      "date": "2026-12-31",
+      "url": "https://jobs.citi.com/location/pune-jobs/287/1269750-1264418-8133375-1259229/4",
+      "note": "Direct fit for Fund Accounting Analyst roles (skip C12 senior postings requiring 5-8+ yrs)."
+    },
+    {
+      "id": "northern-trust-pune",
+      "title": "Senior Analyst, Fund Accounting (Pune Hub)",
+      "company": "Northern Trust",
+      "location": "Pune",
+      "city_group": "Pune",
+      "source": "Company Careers",
+      "match": 88,
+      "date": "2026-12-31",
+      "url": "https://www.northerntrust.com/japan/about-us/careers/working-in-pune",
+      "note": "Major Pune center (3,000+ staff) for Asset Servicing & Fund Accounting."
+    },
+    {
+      "id": "bny-fund-accounting-pune",
+      "title": "Senior Specialist, Fund / Client Accounting",
+      "company": "BNY (BNY Mellon)",
+      "location": "Pune",
+      "city_group": "Pune",
+      "source": "Naukri",
+      "match": 86,
+      "date": "2026-12-31",
+      "url": "https://www.naukri.com/fund-accounting-specialist-jobs-in-pune",
+      "note": "Great match for Wipro mutual fund reporting & MFMH holdings background."
+    },
+    {
+      "id": "genpact-nav-ncr",
+      "title": "Regulatory Reporting / Fund Accountant",
+      "company": "Genpact",
+      "location": "Gurugram / Noida",
+      "city_group": "Delhi NCR",
+      "source": "Naukri",
+      "match": 84,
+      "date": "2026-12-31",
+      "url": "https://www.naukri.com/job-listings-analyst-noida-ghaziabad-new-delhi-delhi-ncr-greater-noida-4-to-9-years-270625906273",
+      "note": "Matches regulatory filings, NAV calculation, and 4 yrs financial services experience."
+    },
+    {
+      "id": "naukri-asset-servicing-pune",
+      "title": "Asset Servicing Jobs in Pune (Latest)",
+      "company": "Multiple (BNY, Citi, NT)",
+      "location": "Pune",
+      "city_group": "Pune",
+      "source": "Naukri",
+      "match": 82,
+      "date": "2026-12-31",
+      "url": "https://www.naukri.com/asset-servicing-jobs-in-pune?jobAge=1",
+      "note": "Filtered to last 24 hours — tap Apply early while listings are fresh."
+    },
+    {
+      "id": "naukri-mf-ops-pune",
+      "title": "Mutual Fund Operations Jobs in Pune (Latest)",
+      "company": "Multiple Employers",
+      "location": "Pune",
+      "city_group": "Pune",
+      "source": "Naukri",
+      "match": 80,
+      "date": "2026-12-31",
+      "url": "https://www.naukri.com/mutual-fund-operations-jobs-in-pune?jobAge=1",
+      "note": "Highlight Immediate Joiner on your Naukri profile for faster callbacks."
+    },
+    {
+      "id": "naukri-fa-delhi",
+      "title": "Fund Accounting & NAV Jobs in Delhi NCR (Latest)",
+      "company": "Multiple Employers",
+      "location": "Delhi NCR",
+      "city_group": "Delhi NCR",
+      "source": "Naukri",
+      "match": 78,
+      "date": "2026-12-31",
+      "url": "https://www.naukri.com/fund-accounting-jobs-in-delhi-ncr?jobAge=1",
+      "note": "Local NCR options without relocating."
+    }
+  ],
+  "live_trackers": [
+    {
+      "label": "LinkedIn Hiring Posts · Pune (24h)",
+      "source": "LinkedIn Post",
+      "url": "https://www.linkedin.com/search/results/content/?keywords=%22hiring%22%20(%22fund%20accounting%22%20OR%20%22mutual%20fund%22%20OR%20%22asset%20servicing%22)%20Pune&datePosted=%22past-24h%22&sortBy=%22date_posted%22"
+    },
+    {
+      "label": "LinkedIn Hiring Posts · Delhi NCR (24h)",
+      "source": "LinkedIn Post",
+      "url": "https://www.linkedin.com/search/results/content/?keywords=%22hiring%22%20(%22fund%20accounting%22%20OR%20%22regulatory%20reporting%22%20OR%20%22NAV%22)%20(Gurugram%20OR%20Noida%20OR%20Delhi)&datePosted=%22past-24h%22&sortBy=%22date_posted%22"
+    },
+    {
+      "label": "LinkedIn Jobs · Pune (24h)",
+      "source": "LinkedIn",
+      "url": "https://www.linkedin.com/jobs/search/?keywords=Fund%20Accounting%20OR%20Asset%20Servicing%20OR%20Mutual%20Fund%20Reporting&location=Pune%2C%20Maharashtra%2C%20India&f_TPR=r86400&sortBy=DD"
+    },
+    {
+      "label": "Naukri · Fund Accounting Pune (1d)",
+      "source": "Naukri",
+      "url": "https://www.naukri.com/fund-accounting-jobs-in-pune?jobAge=1"
+    },
+    {
+      "label": "Naukri · Regulatory Reporting NCR (1d)",
+      "source": "Naukri",
+      "url": "https://www.naukri.com/regulatory-reporting-jobs-in-gurugram?jobAge=1"
+    }
+  ]
+}

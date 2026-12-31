@@ -1,0 +1,9 @@
+{
+  "name": "Job Hunter",
+  "short_name": "Job Hunter",
+  "description": "Mobile-first job tracker for Mutual Fund Reporting, Fund Accounting & Asset Servicing roles in Pune and Delhi NCR.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#1a73e8"
+}

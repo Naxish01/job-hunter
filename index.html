@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a73e8" />
+  <title>Job Hunter · Finance &amp; Asset Servicing</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #1a73e8;
+      --primary-hover: #1557b0;
+      --chip-bg: #eef2f7;
+      --green-bg: #dcfce7;
+      --green-fg: #166534;
+      --blue-bg: #dbeafe;
+      --blue-fg: #1e40af;
+      --amber-bg: #fef3c7;
+      --amber-fg: #92400e;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --surface: #1e293b;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --border: #334155;
+        --primary: #60a5fa;
+        --primary-hover: #3b82f6;
+        --chip-bg: #334155;
+        --green-bg: #14532d;
+        --green-fg: #86efac;
+        --blue-bg: #1e3a8a;
+        --blue-fg: #bfdbfe;
+        --amber-bg: #78350f;
+        --amber-fg: #fde68a;
+        --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+      }
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 48px;
+      line-height: 1.45;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 18px 16px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .header-inner { max-width: 720px; margin: 0 auto; }
+    header h1 { margin: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+    header .sub { font-size: 0.82rem; opacity: 0.92; margin-top: 3px; }
+    .container { max-width: 720px; margin: 0 auto; padding: 14px 12px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .stat .num { font-size: 1.2rem; font-weight: 700; color: var(--primary); }
+    .stat .lbl { font-size: 0.72rem; color: var(--muted); }
+    .search-box {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--primary); }
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .live-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .live-card summary {
+      padding: 12px 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      list-style: none;
+    }
+    .live-links {
+      display: grid;
+      gap: 8px;
+      padding: 0 14px 14px;
+    }
+    .live-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .live-link span { color: var(--primary); font-weight: 700; }
+    .job-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .job-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .job-title { font-size: 1rem; font-weight: 700; margin: 0 0 3px; }
+    .job-company { font-size: 0.88rem; color: var(--muted); margin: 0; font-weight: 500; }
+    .badge {
+      flex: 0 0 auto;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .badge-high { background: var(--green-bg); color: var(--green-fg); }
+    .badge-mid { background: var(--blue-bg); color: var(--blue-fg); }
+    .badge-low { background: var(--amber-bg); color: var(--amber-fg); }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 8px;
+      font-size: 0.76rem;
+    }
+    .tag {
+      background: var(--chip-bg);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .note { font-size: 0.84rem; color: var(--muted); margin: 0 0 12px; }
+    .actions {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .sub-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-active-saved { background: var(--amber-bg); color: var(--amber-fg); border-color: transparent; }
+    .btn-active-applied { background: var(--green-bg); color: var(--green-fg); border-color: transparent; }
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 36px 16px;
+      background: var(--surface);
+      border-radius: 14px;
+      border: 1px dashed var(--border);
+    }
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 50;
+      white-space: nowrap;
+    }
+    #toast.show { opacity: 1; }
+    footer {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 18px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>Job Hunter</h1>
+      <div class="sub" id="updatedAt">Loading latest matches...</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="stats">
+      <div class="stat"><div class="num" id="statTotal">0</div><div class="lbl">Jobs</div></div>
+      <div class="stat"><div class="num" id="statHigh">0</div><div class="lbl">80%+ Fit</div></div>
+      <div class="stat"><div class="num" id="statSaved">0</div><div class="lbl">Saved</div></div>
+      <div class="stat"><div class="num" id="statApplied">0</div><div class="lbl">Applied</div></div>
+    </div>
+
+    <input id="searchBox" class="search-box" type="search" placeholder="Search company, title, or city..." />
+
+    <div class="chips" id="chipBar">
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="high">80%+ Match</button>
+      <button class="chip" data-filter="pune">Pune</button>
+      <button class="chip" data-filter="ncr">Delhi NCR</button>
+      <button class="chip" data-filter="naukri">Naukri</button>
+      <button class="chip" data-filter="linkedin">LinkedIn</button>
+      <button class="chip" data-filter="company">Company Sites</button>
+      <button class="chip" data-filter="saved">Saved</button>
+      <button class="chip" data-filter="applied">Applied</button>
+    </div>
+
+    <details class="live-card">
+      <summary>⚡ 1-Tap Live Trackers (Past 24h on Naukri &amp; LinkedIn)</summary>
+      <div class="live-links" id="liveLinks"></div>
+    </details>
+
+    <div id="jobsList"></div>
+
+    <footer>
+      Auto-updated by GitHub Actions · Saved &amp; Applied marks stay private on your phone.
+    </footer>
+  </main>
+
+  <div id="toast">Copied!</div>
+
+  <script>
+    const STATE_KEY = "job_hunter_status_v1";
+    let allJobs = [];
+    let currentFilter = "all";
+
+    function loadState() {
+      try { return JSON.parse(localStorage.getItem(STATE_KEY) || "{}"); }
+      catch { return {}; }
+    }
+    function saveState(state) {
+      localStorage.setItem(STATE_KEY, JSON.stringify(state));
+    }
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 1800);
+    }
+    function badgeClass(score) {
+      if (score >= 85) return "badge badge-high";
+      if (score >= 70) return "badge badge-mid";
+      return "badge badge-low";
+    }
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+    function copyPrompt(job) {
+      const prompt = [
+        `Write a short, confident 5-line application email / LinkedIn message for the role below using my CV.`,
+        `Role: ${job.title}`,
+        `Company: ${job.company}`,
+        `Location: ${job.location}`,
+        `Highlight: 4 yrs finance experience (3+ yrs Mutual Fund Reporting, MFMH, NAV, GAAP, regulatory filings, Bloomberg Terminal), MBA Finance (AMU), Immediate Joiner, open to relocate to Pune.`
+      ].join("\n");
+      navigator.clipboard.writeText(prompt).then(() => {
+        showToast("Copied! Paste into Gemini Pro app");
+      }).catch(() => {
+        showToast("Could not copy automatically");
+      });
+    }
+    function toggleStatus(id, type) {
+      const state = loadState();
+      if (!state[id]) state[id] = {};
+      state[id][type] = !state[id][type];
+      saveState(state);
+      render();
+    }
+    function updateStats() {
+      const state = loadState();
+      const savedCount = allJobs.filter(j => state[j.id]?.saved).length;
+      const appliedCount = allJobs.filter(j => state[j.id]?.applied).length;
+      document.getElementById("statTotal").textContent = allJobs.length;
+      document.getElementById("statHigh").textContent = allJobs.filter(j => (j.match || 0) >= 80).length;
+      document.getElementById("statSaved").textContent = savedCount;
+      document.getElementById("statApplied").textContent = appliedCount;
+    }
+    function render() {
+      updateStats();
+      const state = loadState();
+      const q = document.getElementById("searchBox").value.trim().toLowerCase();
+      const filtered = allJobs.filter(j => {
+        const hay = `${j.title} ${j.company} ${j.location} ${j.source} ${j.note}`.toLowerCase();
+        if (q && !hay.includes(q)) return false;
+        const st = state[j.id] || {};
+        switch (currentFilter) {
+          case "high": return (j.match || 0) >= 80;
+          case "pune": return (j.city_group || j.location || "").toLowerCase().includes("pune");
+          case "ncr": return /delhi|ncr|gurugram|gurgaon|noida/i.test(j.city_group || j.location || "");
+          case "naukri": return (j.source || "").toLowerCase().includes("naukri");
+          case "linkedin": return (j.source || "").toLowerCase().includes("linkedin");
+          case "company": return (j.source || "").toLowerCase().includes("company");
+          case "saved": return !!st.saved;
+          case "applied": return !!st.applied;
+          default: return true;
+        }
+      });
+
+      const list = document.getElementById("jobsList");
+      if (!filtered.length) {
+        list.innerHTML = `<div class="empty">No matching jobs in this filter yet. Try <strong>All</strong> or open the <strong>1-Tap Live Trackers</strong> above.</div>`;
+        return;
+      }
+
+      list.innerHTML = "";
+      filtered.forEach(j => {
+        const st = state[j.id] || {};
+        const card = document.createElement("article");
+        card.className = "job-card";
+        card.innerHTML = `
+          <div class="job-top">
+            <div>
+              <h2 class="job-title">${escapeHtml(j.title)}</h2>
+              <p class="job-company">${escapeHtml(j.company)}</p>
+            </div>
+            <span class="${badgeClass(j.match || 0)}">${j.match || 0}%</span>
+          </div>
+          <div class="meta">
+            <span class="tag">📍 ${escapeHtml(j.location)}</span>
+            <span class="tag">${escapeHtml(j.source)}</span>
+            <span class="tag">🕒 ${escapeHtml(j.date)}</span>
+          </div>
+          ${j.note ? `<p class="note">${escapeHtml(j.note)}</p>` : ""}
+          <div class="actions">
+            <a class="btn btn-primary" href="${escapeHtml(j.url)}" target="_blank" rel="noopener">Apply Now ↗</a>
+            <button class="btn" data-copy>Copy for Gemini</button>
+          </div>
+          <div class="sub-actions">
+            <button class="btn ${st.saved ? "btn-active-saved" : ""}" data-save>${st.saved ? "★ Saved" : "☆ Save"}</button>
+            <button class="btn ${st.applied ? "btn-active-applied" : ""}" data-apply>${st.applied ? "✓ Applied" : "Mark Applied"}</button>
+          </div>
+        `;
+        card.querySelector("[data-copy]").addEventListener("click", () => copyPrompt(j));
+        card.querySelector("[data-save]").addEventListener("click", () => toggleStatus(j.id, "saved"));
+        card.querySelector("[data-apply]").addEventListener("click", () => toggleStatus(j.id, "applied"));
+        list.appendChild(card);
+      });
+    }
+
+    document.getElementById("chipBar").addEventListener("click", e => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      currentFilter = btn.dataset.filter;
+      render();
+    });
+    document.getElementById("searchBox").addEventListener("input", render);
+
+    fetch("./jobs.json?t=" + Date.now())
+      .then(r => r.json())
+      .then(data => {
+        allJobs = (data.jobs || []).sort((a, b) => (b.match || 0) - (a.match || 0));
+        document.getElementById("updatedAt").textContent =
+          `Pune & Delhi NCR · Updated ${data.updated_at || "recently"}`;
+        const liveWrap = document.getElementById("liveLinks");
+        (data.live_trackers || []).forEach(t => {
+          const a = document.createElement("a");
+          a.className = "live-link";
+          a.href = t.url;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.innerHTML = `${escapeHtml(t.label)} <span>Open ↗</span>`;
+          liveWrap.appendChild(a);
+        });
+        render();
+      })
+      .catch(() => {
+        document.getElementById("updatedAt").textContent = "Could not load jobs.json";
+      });
+  </script>
+</body>
+</html>
