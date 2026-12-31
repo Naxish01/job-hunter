@@ -768,7 +768,13 @@
     }
 
     function applyLoadedData(data, showMsg) {
-      allJobs = (data.jobs || []).sort((a, b) => (b.match || 0) - (a.match || 0));
+      allJobs = (data.jobs || [])
+        .filter(j => {
+          const s = String(j.source || "").toLowerCase();
+          const u = String(j.url || "").toLowerCase();
+          return !s.includes("indeed") && !u.includes("indeed.");
+        })
+        .sort((a, b) => (b.match || 0) - (a.match || 0));
       document.getElementById("updatedAt").textContent =
         `Pune & Delhi NCR · Updated ${data.updated_at || "recently"}`;
       const liveWrap = document.getElementById("liveLinks");
