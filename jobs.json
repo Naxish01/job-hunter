@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 23:20 IST",
+  "updated_at": "2026-12-31 23:23 IST",
   "jobs": [
     {
       "id": "digest-acuity-fa-ggn",
@@ -188,6 +188,19 @@
       "jd": ""
     },
     {
+      "id": "b93838aaedb4",
+      "title": "Fund Accounting Analyst",
+      "company": "Citi",
+      "location": "Pune Division, Maharashtra, India",
+      "city_group": "Pune",
+      "source": "LinkedIn",
+      "match": 77,
+      "date": "2026-12-31",
+      "url": "https://www.linkedin.com/jobs/view/4506256970",
+      "note": "Matched search: Asset Servicing Analyst",
+      "jd": ""
+    },
+    {
       "id": "61ad0342d383",
       "title": "Associate - Fund Accounting",
       "company": "BlackRock",
@@ -274,6 +287,32 @@
       "date": "2026-12-31",
       "url": "https://www.linkedin.com/jobs/view/4499379619",
       "note": "Matched search: Asset Servicing Analyst",
+      "jd": ""
+    },
+    {
+      "id": "80cd7844b5c1",
+      "title": "Senior Business Analyst- Retail Escalation Support",
+      "company": "Ameriprise Financial Services, LLC",
+      "location": "Gurugram, Haryana, India",
+      "city_group": "Delhi NCR",
+      "source": "LinkedIn",
+      "match": 61,
+      "date": "2026-12-31",
+      "url": "https://www.linkedin.com/jobs/view/4503979500",
+      "note": "Matched search: Regulatory Reporting Analyst",
+      "jd": ""
+    },
+    {
+      "id": "ae5a861ee84a",
+      "title": "Sr Associate, Client Support",
+      "company": "S&P Global",
+      "location": "Noida, Uttar Pradesh, India",
+      "city_group": "Delhi NCR",
+      "source": "LinkedIn",
+      "match": 61,
+      "date": "2026-12-31",
+      "url": "https://www.linkedin.com/jobs/view/4505864753",
+      "note": "Matched search: Regulatory Reporting Analyst",
       "jd": ""
     },
     {
