@@ -81,14 +81,23 @@ POSITIVE_KEYWORDS = {
     "apex": 6,
 }
 
-# Excluded titles & roles (hard seniority, sales, branch mgmt, false positives)
+# Excluded titles & roles (hard seniority, ANY sales/BD/RM, branch mgmt, false positives)
 SKIP_TITLE_KEYWORDS = [
+    "sales",
+    "business development",
+    "bde",
+    "bdm",
     "relationship manager",
-    "sales executive",
-    "sales manager",
+    "wealth manager",
+    "account executive",
+    "telesales",
+    "telecaller",
+    "cold call",
+    "lead generation",
     "distributor",
     "insurance agent",
-    "telecaller",
+    "insurance advisor",
+    "bancassurance",
     "marketing manager",
     "branch manager",
     "vice president",
@@ -106,7 +115,7 @@ SKIP_TITLE_KEYWORDS = [
     "microsoft nav",
 ]
 
-# Excluded text patterns (agencies, contractual, mandatory CA, aviation/false NAV)
+# Excluded text patterns (agencies, contractual, sales-quota roles, mandatory CA, false NAV)
 SKIP_TEXT_PATTERNS = [
     "right step consulting",
     "careernet",
@@ -121,6 +130,16 @@ SKIP_TEXT_PATTERNS = [
     "fixed term contract",
     "12 months contract",
     "6 months contract",
+    "sales target",
+    "sales quota",
+    "cold calling",
+    "telesales",
+    "field sales",
+    "inside sales",
+    "direct sales",
+    "channel sales",
+    "commission-based",
+    "revenue target",
     "navigational aids",
     "aviation",
     "chartered accountant mandatory",

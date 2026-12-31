@@ -1445,11 +1445,13 @@
     }
 
     function applyLoadedData(data, showMsg) {
+      const salesTitleRe = /\b(sales|business development|bde|bdm|relationship manager|wealth manager|account executive|telesales|telecaller|cold call|lead generation|distributor|insurance agent|insurance advisor|bancassurance)\b/i;
       allJobs = (data.jobs || [])
         .filter(j => {
           const s = String(j.source || "").toLowerCase();
           const u = String(j.url || "").toLowerCase();
-          return !s.includes("indeed") && !u.includes("indeed.");
+          const t = String(j.title || "");
+          return !s.includes("indeed") && !u.includes("indeed.") && !salesTitleRe.test(t);
         })
         .sort((a, b) => (b.match || 0) - (a.match || 0));
       document.getElementById("updatedAt").textContent =
