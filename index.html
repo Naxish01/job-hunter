@@ -794,6 +794,7 @@
       <button type="button" class="chip" data-filter="company">Company Sites</button>
       <button type="button" class="chip" data-filter="saved">Saved</button>
       <button type="button" class="chip" data-filter="applied">Applied</button>
+      <button type="button" class="chip" data-filter="hidden" id="hiddenChip">Hidden</button>
     </div>
 
     <details class="live-card" id="liveTrackersCard">
@@ -803,7 +804,7 @@
 
     <div class="results-bar">
       <span id="resultsCount">Showing jobs...</span>
-      <span>Sorted by Match %</span>
+      <span id="sortModeLabel">Sorted by Match %</span>
     </div>
 
     <div id="jobsList"></div>
@@ -1397,23 +1398,176 @@
       render();
     }
 
+    function buildPreferenceProfile(state) {
+      const posSkills = {};
+      const negSkills = {};
+      const posCompanies = {};
+      const negCompanies = {};
+      const posCities = {};
+      let posCount = 0;
+      let negCount = 0;
+
+      const byId = {};
+      allJobs.forEach(j => { byId[j.id] = j; });
+
+      Object.entries(state).forEach(([id, st]) => {
+        if (!st) return;
+        const j = byId[id] || st.appliedSnapshot;
+        if (!j || !j.title) return;
+        const stage = deriveStage(st);
+        const isPos = st.applied && stage !== "Rejected";
+        const isNeg = !!st.hidden || stage === "Rejected";
+        if (!isPos && !isNeg) return;
+
+        const text = ` ${j.title || ""} ${j.note || ""} ${j.jd || ""} `.toLowerCase();
+        const co = String(j.company || "").trim().toLowerCase();
+        const cg = String(j.city_group || j.location || "").trim().toLowerCase();
+        const weight = (stage === "Interview" || stage === "Offer") ? 2 : (stage === "Recruiter Call" ? 1.5 : 1);
+
+        if (isPos) {
+          posCount++;
+          if (co) posCompanies[co] = (posCompanies[co] || 0) + weight;
+          if (cg) posCities[cg] = (posCities[cg] || 0) + weight;
+          CV_SKILLS.forEach(s => {
+            if (s.keys.some(k => text.includes(k))) posSkills[s.label] = (posSkills[s.label] || 0) + weight;
+          });
+        } else if (isNeg) {
+          negCount++;
+          if (co) negCompanies[co] = (negCompanies[co] || 0) + 1;
+          CV_SKILLS.forEach(s => {
+            if (s.keys.some(k => text.includes(k))) negSkills[s.label] = (negSkills[s.label] || 0) + 1;
+          });
+        }
+      });
+      return { posSkills, negSkills, posCompanies, negCompanies, posCities, active: posCount > 0 || negCount > 0, posCount, negCount };
+    }
+
+    function personalizedDelta(job, profile) {
+      if (!profile || !profile.active) return 0;
+      const text = ` ${job.title || ""} ${job.note || ""} ${job.jd || ""} `.toLowerCase();
+      const co = String(job.company || "").trim().toLowerCase();
+      const cg = String(job.city_group || job.location || "").trim().toLowerCase();
+      let delta = 0;
+
+      if (co && profile.posCompanies[co]) delta += 3;
+      if (co && profile.negCompanies[co]) delta -= 6;
+      if (cg && profile.posCities[cg]) delta += 2;
+
+      CV_SKILLS.forEach(s => {
+        if (s.keys.some(k => text.includes(k))) {
+          if (profile.posSkills[s.label]) delta += Math.min(2, profile.posSkills[s.label] * 0.7);
+          if (profile.negSkills[s.label] && !profile.posSkills[s.label]) delta -= Math.min(2, profile.negSkills[s.label] * 0.6);
+        }
+      });
+      return Math.max(-12, Math.min(12, Math.round(delta)));
+    }
+
+    function showUndoBanner(msg, onUndo) {
+      const el = document.getElementById("statusBanner");
+      const txt = document.getElementById("statusBannerText");
+      txt.textContent = msg;
+      const oldUndo = el.querySelector(".banner-undo");
+      if (oldUndo) oldUndo.remove();
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "banner-undo";
+      btn.textContent = "Undo";
+      btn.addEventListener("click", () => {
+        onUndo();
+        el.classList.remove("show");
+      });
+      txt.appendChild(btn);
+      el.classList.remove("warn");
+      el.classList.add("show");
+      if (bannerTimer) clearTimeout(bannerTimer);
+      bannerTimer = setTimeout(() => {
+        el.classList.remove("show");
+        const u = el.querySelector(".banner-undo");
+        if (u) u.remove();
+      }, 6500);
+    }
+
+    function toggleHide(job) {
+      const id = job.id;
+      const state = loadState();
+      if (!state[id]) state[id] = {};
+      const next = !state[id].hidden;
+      if (next) {
+        state[id].hidden = true;
+        state[id].hiddenAt = new Date().toISOString();
+        state[id].hiddenReason = state[id].stage === "Rejected" ? "rejected" : "dismissed";
+        if (!state[id].appliedSnapshot) {
+          state[id].appliedSnapshot = {
+            fingerprint: jobFingerprint(job),
+            title: job.title,
+            company: job.company,
+            location: job.location,
+            match: job.match || 0,
+            url: job.url || ""
+          };
+        }
+        saveState(state);
+        render();
+        showUndoBanner(`Removed "${job.title}" — search will rank better matches higher.`, () => {
+          const st2 = loadState();
+          if (st2[id]) {
+            st2[id].hidden = false;
+            delete st2[id].hiddenAt;
+            delete st2[id].hiddenReason;
+          }
+          saveState(st2);
+          render();
+          showToast("Listing restored!");
+        });
+      } else {
+        state[id].hidden = false;
+        delete state[id].hiddenAt;
+        delete state[id].hiddenReason;
+        saveState(state);
+        render();
+        showToast("Listing restored!");
+      }
+    }
+
     function updateStats() {
       const state = loadState();
-      const savedCount = allJobs.filter(j => state[j.id]?.saved).length;
+      const visibleJobs = allJobs.filter(j => !state[j.id]?.hidden);
+      const savedCount = allJobs.filter(j => state[j.id]?.saved && !state[j.id]?.hidden).length;
       const appliedCount = allJobs.filter(j => state[j.id]?.applied).length;
-      document.getElementById("statTotal").textContent = allJobs.length;
-      document.getElementById("statHigh").textContent = allJobs.filter(j => (j.match || 0) >= 80).length;
+      const hiddenCount = allJobs.filter(j => state[j.id]?.hidden).length;
+      document.getElementById("statTotal").textContent = visibleJobs.length;
+      document.getElementById("statHigh").textContent = visibleJobs.filter(j => (j.match || 0) >= 80).length;
       document.getElementById("statSaved").textContent = savedCount;
       document.getElementById("statApplied").textContent = appliedCount;
+      const hChip = document.getElementById("hiddenChip");
+      if (hChip) hChip.textContent = hiddenCount > 0 ? `Hidden (${hiddenCount})` : "Hidden";
     }
 
     function render() {
       updateStats();
       const state = loadState();
+      const profile = buildPreferenceProfile(state);
       const q = document.getElementById("searchBox").value.trim().toLowerCase();
-      const filtered = allJobs.filter(j => {
+
+      const scored = allJobs.map(j => {
+        const delta = personalizedDelta(j, profile);
+        const effScore = Math.max(0, Math.min(99, (j.match || 0) + delta));
+        return { job: j, delta, effScore };
+      });
+
+      scored.sort((a, b) => (b.effScore - a.effScore) || ((b.job.match || 0) - (a.job.match || 0)));
+
+      const sortLabel = document.getElementById("sortModeLabel");
+      if (sortLabel) {
+        sortLabel.textContent = profile.active ? "✨ Smart-sorted from your applies" : "Sorted by Match %";
+      }
+
+      const filtered = scored.filter(({ job: j }) => {
         const src = getSourceLabel(j);
         const st = state[j.id] || {};
+        const isHidden = !!st.hidden;
+        if (currentFilter === "hidden") return isHidden;
+        if (currentFilter !== "applied" && isHidden) return false;
         const hay = `${j.title} ${j.company} ${j.location} ${src} ${j.note} ${j.jd || ""} ${st.notes || ""}`.toLowerCase();
         if (q && !hay.includes(q)) return false;
         switch (currentFilter) {
@@ -1429,17 +1583,22 @@
         }
       });
 
+      const visibleTotal = allJobs.filter(j => !state[j.id]?.hidden).length;
       document.getElementById("resultsCount").textContent =
-        `Showing ${filtered.length} of ${allJobs.length} job${allJobs.length === 1 ? "" : "s"}`;
+        currentFilter === "hidden"
+          ? `${filtered.length} hidden listing${filtered.length === 1 ? "" : "s"}`
+          : `Showing ${filtered.length} of ${visibleTotal} job${visibleTotal === 1 ? "" : "s"}`;
 
       const list = document.getElementById("jobsList");
       if (!filtered.length) {
-        list.innerHTML = `<div class="empty">No matching jobs in this filter yet.<br />Try <strong>All</strong> or tap <strong>⚡ Live 24h</strong> below for fresh Naukri &amp; LinkedIn posts.</div>`;
+        list.innerHTML = currentFilter === "hidden"
+          ? `<div class="empty">No hidden jobs. Tap <strong>✕ Hide</strong> on any job you want to remove from your feed.</div>`
+          : `<div class="empty">No matching jobs in this filter yet.<br />Try <strong>All</strong> or tap <strong>⚡ Live 24h</strong> below for fresh Naukri &amp; LinkedIn posts.</div>`;
         return;
       }
 
       list.innerHTML = "";
-      filtered.forEach(j => {
+      filtered.forEach(({ job: j, delta, effScore }) => {
         const st = state[j.id] || {};
         const src = getSourceLabel(j);
         const changed = isChangedAfterApply(j, st);
@@ -1450,6 +1609,7 @@
         const ctc = extractCtc(j);
         const noteText = cleanText(j.note);
         const skills = extractSkills(j);
+        const boosted = !st.hidden && profile.active && delta >= 3;
 
         const card = document.createElement("article");
         card.className = "job-card";
@@ -1474,6 +1634,7 @@
           <div class="card-tags">
             <span class="tag tag-source">${escapeHtml(src)}</span>
             <span class="tag">🕒 ${escapeHtml(j.date)}</span>
+            ${boosted ? `<span class="pill-foryou">✨ For You</span>` : ""}
             ${["Recruiter Call", "Interview", "Offer", "Rejected"].includes(stage) ? `<span class="stage-pill">${escapeHtml(stage)}</span>` : ""}
             ${st.applied && st.appliedAt ? `<span class="tag chip-match">✓ Applied ${escapeHtml(st.appliedAt.slice(0, 10))}</span>` : ""}
             ${due ? `<span class="badge-changed">🔔 Follow up</span>` : ""}
@@ -1490,12 +1651,14 @@
             <button type="button" class="btn btn-ghost" data-copy>Copy</button>
             <button type="button" class="btn btn-ghost ${st.saved ? "btn-active-saved" : ""}" data-save>${st.saved ? "★ Saved" : "☆ Save"}</button>
             <button type="button" class="btn btn-ghost ${st.applied ? "btn-active-applied" : ""}" data-apply>${st.applied ? "✓ Applied" : "Applied"}</button>
+            <button type="button" class="btn btn-ghost btn-remove" data-hide>${st.hidden ? "↺ Restore" : "✕ Hide"}</button>
           </div>
         `;
         card.querySelector("[data-copy]").addEventListener("click", () => copyPrompt(j));
         card.querySelector("[data-jd]").addEventListener("click", () => openJd(j));
         card.querySelector("[data-save]").addEventListener("click", () => toggleStatus(j, "saved"));
         card.querySelector("[data-apply]").addEventListener("click", () => toggleStatus(j, "applied"));
+        card.querySelector("[data-hide]").addEventListener("click", () => toggleHide(j));
         list.appendChild(card);
       });
     }
