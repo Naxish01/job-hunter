@@ -212,6 +212,7 @@ def fetch_with_jobspy() -> list[dict]:
                 location=location,
                 results_wanted=8,
                 hours_old=72,
+                linkedin_fetch_description=True,
             )
         except Exception as exc:
             print(f"Warning: query '{term}' in '{location}' failed: {exc}")
@@ -225,7 +226,10 @@ def fetch_with_jobspy() -> list[dict]:
             company = str(row.get("company") or "Employer").strip()
             url = str(row.get("job_url") or "").strip()
             loc = str(row.get("location") or location).strip()
-            desc = str(row.get("description") or "").strip()
+            raw_desc = row.get("description")
+            desc = "" if raw_desc is None else str(raw_desc).strip()
+            if desc.lower() == "nan":
+                desc = ""
             site = normalize_source(str(row.get("site") or "Job Board"), url)
             if not title or not url:
                 continue
@@ -235,10 +239,10 @@ def fetch_with_jobspy() -> list[dict]:
             if match < 60:
                 continue
             snippet = re.sub(r"\*\*|__|[*#`]+|-{3,}|={3,}", " ", desc)
-            snippet = re.sub(r"\s+", " ", snippet).strip()[:130]
-            note = snippet + ("..." if len(desc) > 130 else "") if snippet else f"Matched search: {term}"
-            jd_clean = re.sub(r"\*\*|__|#{1,6}\s*|-{4,}|={4,}", "", desc)
-            jd_clean = re.sub(r"\n{3,}", "\n\n", re.sub(r"\r\n?", "\n", jd_clean)).strip()[:4000]
+            snippet = re.sub(r"\s+", " ", snippet).strip()[:150]
+            note = snippet + ("..." if len(desc) > 150 else "") if snippet else f"Matched search: {term}"
+            jd_clean = re.sub(r"\r\n?", "\n", desc)
+            jd_clean = re.sub(r"\n{3,}", "\n\n", jd_clean).strip()[:20000]
             results.append(
                 {
                     "id": make_id(company, title, url),

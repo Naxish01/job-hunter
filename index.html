@@ -504,6 +504,7 @@
     }
     function formatInlineMd(escapedLine) {
       return escapedLine
+        .replace(/`([^`\n]+)`/g, `<span class="tag">$1</span>`)
         .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
         .replace(/__(.+?)__/g, "<strong>$1</strong>")
         .replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
@@ -595,7 +596,7 @@
         `Highlight: 4 yrs finance experience (3+ yrs Mutual Fund Reporting, MFMH, NAV, GAAP, regulatory filings, Bloomberg Terminal), MBA Finance (AMU), Immediate Joiner, open to relocate to Pune.`
       ];
       if (job.jd) {
-        parts.push("", "Job Description:", cleanText(job.jd).slice(0, 1800));
+        parts.push("", "Job Description:", cleanText(job.jd).slice(0, 8000));
       }
       navigator.clipboard.writeText(parts.join("\n")).then(() => {
         showToast("Copied! Paste into Gemini Pro app");
