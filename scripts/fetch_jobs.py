@@ -270,6 +270,10 @@ def main() -> None:
     existing = []
     for j in data.get("jobs", []):
         src = normalize_source(j.get("source", ""), j.get("url", ""))
+        if str(j.get("note") or "").strip().lower() == "nan":
+            j["note"] = ""
+        if str(j.get("jd") or "").strip().lower() == "nan":
+            j["jd"] = ""
         if is_excluded(j.get("title", ""), j.get("company", ""), j.get("jd", "") or j.get("note", ""), j.get("url", ""), src):
             continue
         j["source"] = src

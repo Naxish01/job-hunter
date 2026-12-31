@@ -1,38 +1,82 @@
 {
-  "updated_at": "2026-12-31T17:58:28Z",
-  "new_high_matches": [],
+  "updated_at": "2026-12-31T18:03:31Z",
+  "new_high_matches": [
+    {
+      "id": "a28eb895d9f7",
+      "title": "Fund Accountant Staff",
+      "company": "Kaufman Rossin",
+      "location": "Gurugram, Haryana, India",
+      "match": 98,
+      "source": "LinkedIn",
+      "url": "https://www.linkedin.com/jobs/view/4458185630"
+    },
+    {
+      "id": "213eb5285787",
+      "title": "Associate Finance & Investment",
+      "company": "SKG Family Office",
+      "location": "New Delhi, Delhi, India",
+      "match": 98,
+      "source": "LinkedIn",
+      "url": "https://www.linkedin.com/jobs/view/4505875489"
+    },
+    {
+      "id": "c0c19f501d0c",
+      "title": "Manager, Fund Solutions (Project) Restructuring",
+      "company": "Kroll",
+      "location": "New Delhi, Delhi, India",
+      "match": 98,
+      "source": "LinkedIn",
+      "url": "https://www.linkedin.com/jobs/view/4456504242"
+    },
+    {
+      "id": "87a859f704be",
+      "title": "Investment Operations Associate",
+      "company": "Selections HR Services Private Limited",
+      "location": "Pune City, Maharashtra, India",
+      "match": 98,
+      "source": "LinkedIn",
+      "url": "https://www.linkedin.com/jobs/view/4506895800"
+    },
+    {
+      "id": "f0cdec175776",
+      "title": "Senior Specialist, Fund/Client Accounting",
+      "company": "BNY",
+      "location": "Pune/Pimpri-Chinchwad Area",
+      "match": 97,
+      "source": "LinkedIn",
+      "url": "https://www.linkedin.com/jobs/view/4500851203"
+    },
+    {
+      "id": "55394113f654",
+      "title": "Fund Accounting Sr Analyst - C12 - PUNE",
+      "company": "Citi",
+      "location": "Pune Division, Maharashtra, India",
+      "match": 91,
+      "source": "LinkedIn",
+      "url": "https://www.linkedin.com/jobs/view/4506737664"
+    }
+  ],
   "changed_jobs": [
     {
-      "id": "digest-acuity-fa-ggn",
-      "title": "Associate – Fund Accounting",
-      "company": "Acuity Analytics (Acuity Knowledge Partners)",
-      "location": "Gurugram, HR (Hybrid)",
-      "match": 96,
-      "source": "Naukri",
+      "id": "3d54c2a1ff47",
+      "title": "Senior Analyst - Fund accounting",
+      "company": "Citi",
+      "location": "Pune Division, Maharashtra, India",
+      "match": 77,
+      "source": "LinkedIn",
       "fields_changed": [
-        "jd"
+        "note"
       ]
     },
     {
-      "id": "digest-saxo-posttrade-ggn",
-      "title": "Post Trade Analyst",
-      "company": "Saxo Bank",
-      "location": "Gurugram, HR (On-site/Hybrid)",
-      "match": 88,
-      "source": "Naukri",
+      "id": "410b336e460d",
+      "title": "Trade & Transaction Reporting Analyst (Regulatory Reporting)",
+      "company": "S&P Global",
+      "location": "Gurugram, Haryana, India",
+      "match": 65,
+      "source": "LinkedIn",
       "fields_changed": [
-        "jd"
-      ]
-    },
-    {
-      "id": "digest-clientassoc-inv-ggn",
-      "title": "Analyst / Associate – Investment Advisory & Research",
-      "company": "Client Associates",
-      "location": "Gurugram, HR (On-site)",
-      "match": 87,
-      "source": "Naukri",
-      "fields_changed": [
-        "jd"
+        "note"
       ]
     },
     {
@@ -43,62 +87,18 @@
       "match": 65,
       "source": "LinkedIn",
       "fields_changed": [
-        "jd"
+        "note"
       ]
     },
     {
-      "id": "digest-acuity-ir-ggn",
-      "title": "Investor Reporting Professional – Private Markets",
-      "company": "Acuity Knowledge Services",
-      "location": "Gurugram, HR (Hybrid)",
-      "match": 94,
-      "source": "Naukri",
+      "id": "a35b2c60413b",
+      "title": "FS RC-MS EY COMPLY and RVS-US Regulatory Reporting WAM-Senior",
+      "company": "EY",
+      "location": "Pune City, Maharashtra, India",
+      "match": 63,
+      "source": "LinkedIn",
       "fields_changed": [
-        "jd"
-      ]
-    },
-    {
-      "id": "digest-citco-ops-mum",
-      "title": "Operations Analyst – Reconciliations & Asset Servicing",
-      "company": "Citco Group",
-      "location": "Mumbai, MH (Hybrid)",
-      "match": 85,
-      "source": "Naukri",
-      "fields_changed": [
-        "jd"
-      ]
-    },
-    {
-      "id": "digest-spglobal-spec-ops-ggn",
-      "title": "Specialist, Operations (Fixed Income & Capital Markets)",
-      "company": "S&P Global Market Intelligence",
-      "location": "Gurugram, HR (Hybrid)",
-      "match": 92,
-      "source": "Naukri",
-      "fields_changed": [
-        "jd"
-      ]
-    },
-    {
-      "id": "digest-spglobal-assoc-ops-ggn",
-      "title": "Associate, Operations (Asset Servicing & Settlements)",
-      "company": "S&P Global Market Intelligence",
-      "location": "Gurugram, HR (Hybrid)",
-      "match": 91,
-      "source": "Naukri",
-      "fields_changed": [
-        "jd"
-      ]
-    },
-    {
-      "id": "digest-ameriprise-cash-noida",
-      "title": "Cash & Reconciliation Analyst",
-      "company": "Ameriprise Financial",
-      "location": "Noida, UP (Delhi NCR)",
-      "match": 90,
-      "source": "Naukri",
-      "fields_changed": [
-        "jd"
+        "note"
       ]
     }
   ]

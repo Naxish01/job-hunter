@@ -476,7 +476,12 @@
       catch { return {}; }
     }
     function saveState(state) {
-      localStorage.setItem(STATE_KEY, JSON.stringify(state));
+      try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); }
+      catch {}
+    }
+    function safeUrl(u) {
+      const s = String(u || "").trim();
+      return /^https?:\/\//i.test(s) ? s : "#";
     }
     function showToast(msg) {
       const el = document.getElementById("toast");
@@ -506,6 +511,7 @@
     }
     function formatInlineMd(escapedLine) {
       return escapedLine
+        .replace(/`([^`\n]+)`\s*,\s*/g, `<span class="tag" style="display:inline-block;margin:2px 4px 2px 0">$1</span> `)
         .replace(/`([^`\n]+)`/g, `<span class="tag" style="display:inline-block;margin:2px 4px 2px 0">$1</span>`)
         .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
         .replace(/__(.+?)__/g, "<strong>$1</strong>")
@@ -600,11 +606,29 @@
       if (job.jd) {
         parts.push("", "Job Description:", cleanText(job.jd).slice(0, 8000));
       }
-      navigator.clipboard.writeText(parts.join("\n")).then(() => {
-        showToast("Copied! Paste into Gemini Pro app");
-      }).catch(() => {
-        showToast("Could not copy automatically");
-      });
+      const text = parts.join("\n");
+      const fallbackCopy = () => {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast("Copied! Paste into Gemini Pro app");
+        } catch {
+          showToast("Could not copy automatically");
+        }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast("Copied! Paste into Gemini Pro app");
+        }).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
     }
     function openJd(job) {
       activeJdJob = job;
@@ -733,9 +757,9 @@
             <span class="tag">🕒 ${escapeHtml(j.date)}</span>
             ${changed ? `<span class="badge-changed">⚠ Updated after apply</span>` : ""}
           </div>
-          ${j.note ? `<p class="note">${escapeHtml(cleanText(j.note))}</p>` : ""}
+          ${(() => { const noteText = cleanText(j.note); return noteText ? `<p class="note">${escapeHtml(noteText)}</p>` : ""; })()}
           <div class="actions">
-            <a class="btn btn-primary" href="${escapeHtml(j.url)}" target="_blank" rel="noopener">${escapeHtml(applyButtonText(src))}</a>
+            <a class="btn btn-primary" href="${escapeHtml(safeUrl(j.url))}" target="_blank" rel="noopener">${escapeHtml(applyButtonText(src))}</a>
             <button type="button" class="btn" data-copy>Copy for Gemini</button>
           </div>
           <div class="sub-actions">
@@ -785,7 +809,7 @@
       (data.live_trackers || []).forEach(t => {
         const a = document.createElement("a");
         a.className = "live-link";
-        a.href = t.url;
+        a.href = safeUrl(t.url);
         a.target = "_blank";
         a.rel = "noopener";
         a.innerHTML = `${escapeHtml(t.label)} <span>Open ↗</span>`;

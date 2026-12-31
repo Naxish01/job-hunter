@@ -36,20 +36,19 @@ jobs:
         run: pip install --quiet python-jobspy || true
 
       - name: Fetch & score new jobs
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scripts/fetch_jobs.py
 
-      - name: Commit updated jobs.json
+      - name: Commit updated jobs.json & data/jobs.json
         run: |
-          if git diff --quiet jobs.json; then
-            echo "No changes to jobs.json"
+          if git diff --quiet jobs.json data/jobs.json; then
+            echo "No changes to jobs.json or data/jobs.json"
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add jobs.json
+            git add jobs.json data/jobs.json
             git commit -m "chore: update jobs list"
-            git push || true
+            git pull --rebase origin main || true
+            git push
           fi
 
       - name: Setup Pages
