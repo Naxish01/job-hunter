@@ -1,5 +1,114 @@
 {
-  "updated_at": "2026-12-31T17:35:40Z",
-  "new_high_matches": [],
+  "updated_at": "2026-12-31T17:50:19Z",
+  "new_high_matches": [
+    {
+      "id": "digest-acuity-fa-ggn",
+      "title": "Associate – Fund Accounting",
+      "company": "Acuity Analytics (Acuity Knowledge Partners)",
+      "location": "Gurugram, HR (Hybrid)",
+      "match": 96,
+      "source": "Naukri",
+      "url": "https://www.naukri.com/job-listings-associate-fund-accounting-acuity-knowledge-partners-gurugram-2-to-4-years-111126506202"
+    },
+    {
+      "id": "digest-acuity-ir-ggn",
+      "title": "Investor Reporting Professional – Private Markets",
+      "company": "Acuity Knowledge Services",
+      "location": "Gurugram, HR (Hybrid)",
+      "match": 94,
+      "source": "Naukri",
+      "url": "https://www.naukri.com/job-listings-investor-reporting-professional-private-markets-acuity-knowledge-services-india-private-limited-gurugram-4-to-7-years-281226909767"
+    },
+    {
+      "id": "digest-spglobal-spec-ops-ggn",
+      "title": "Specialist, Operations (Fixed Income & Capital Markets)",
+      "company": "S&P Global Market Intelligence",
+      "location": "Gurugram, HR (Hybrid)",
+      "match": 92,
+      "source": "Naukri",
+      "url": "https://www.naukri.com/job-listings-specialist-operations-s-p-capital-iq-india-pvt-ltd-gurugram-2-to-3-years-241226917568"
+    },
+    {
+      "id": "digest-spglobal-assoc-ops-ggn",
+      "title": "Associate, Operations (Asset Servicing & Settlements)",
+      "company": "S&P Global Market Intelligence",
+      "location": "Gurugram, HR (Hybrid)",
+      "match": 91,
+      "source": "Naukri",
+      "url": "https://www.naukri.com/job-listings-associate-operations-s-p-capital-iq-india-pvt-ltd-gurugram-2-to-5-years-181226913854"
+    },
+    {
+      "id": "digest-ameriprise-cash-noida",
+      "title": "Cash & Reconciliation Analyst",
+      "company": "Ameriprise Financial",
+      "location": "Noida, UP (Delhi NCR)",
+      "match": 90,
+      "source": "Naukri",
+      "url": "https://www.naukri.com/job-listings-cash-analyst-ameriprise-financial-noida-1-to-3-years-161226502686"
+    },
+    {
+      "id": "digest-nt-hedge-fa-blr",
+      "title": "Senior Analyst, Hedge Fund Accounting",
+      "company": "Northern Trust",
+      "location": "Bangalore, KA (Hybrid)",
+      "match": 89,
+      "source": "Company Careers",
+      "url": "https://ntrs.wd1.myworkdayjobs.com/northerntrust"
+    },
+    {
+      "id": "digest-saxo-posttrade-ggn",
+      "title": "Post Trade Analyst",
+      "company": "Saxo Bank",
+      "location": "Gurugram, HR (On-site/Hybrid)",
+      "match": 88,
+      "source": "Naukri",
+      "url": "https://www.naukri.com/job-listings-post-trade-analyst-saxo-bank-gurugram-1-to-5-years-201126503985"
+    },
+    {
+      "id": "digest-clientassoc-inv-ggn",
+      "title": "Analyst / Associate – Investment Advisory & Research",
+      "company": "Client Associates",
+      "location": "Gurugram, HR (On-site)",
+      "match": 87,
+      "source": "Naukri",
+      "url": "https://www.naukri.com/job-listings-analyst-associate-investment-research-advisory-clientassociates-gurugram-4-to-6-years-211126502399"
+    },
+    {
+      "id": "digest-nt-ta-blr-r165504",
+      "title": "Senior Analyst (Transfer Agency & Investor Operations)",
+      "company": "Northern Trust",
+      "location": "Bangalore, KA (Ref: R165504)",
+      "match": 86,
+      "source": "Company Careers",
+      "url": "https://ntrs.wd1.myworkdayjobs.com/northerntrust/job/Bangalore-India/Senior-Analyst_R165504"
+    },
+    {
+      "id": "digest-citco-ops-mum",
+      "title": "Operations Analyst – Reconciliations & Asset Servicing",
+      "company": "Citco Group",
+      "location": "Mumbai, MH (Hybrid)",
+      "match": 85,
+      "source": "Naukri",
+      "url": "https://www.naukri.com/job-listings-operations-analyst-reconciliations-citco-mumbai-2-to-7-years-281226503221"
+    },
+    {
+      "id": "digest-statestreet-alpha-r802334",
+      "title": "Alpha Portfolio Services – Middle Office – Senior Associate",
+      "company": "State Street Global Delivery",
+      "location": "India Hubs (Ref: R-802334)",
+      "match": 84,
+      "source": "Company Careers",
+      "url": "https://careers.statestreet.com/global/en/job/STSTGLOBALR802334EXTERNALENGLOBAL/Alpha-Portfolio-Services-Middle-Office-Senior-Associate"
+    },
+    {
+      "id": "digest-statestreet-altloan-r801859",
+      "title": "Alternative Investments Loan Operations – Senior Associate",
+      "company": "State Street",
+      "location": "India Hubs (Ref: R-801859)",
+      "match": 83,
+      "source": "Company Careers",
+      "url": "https://careers.statestreet.com/global/en/job/STSTGLOBALR801859EXTERNALENGLOBAL/Alternative-Investments-Loan-Operations-Senior-Associate"
+    }
+  ],
   "changed_jobs": []
 }

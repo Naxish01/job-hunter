@@ -1,17 +1,31 @@
 {
-  "updated_at": "2026-12-31 23:07 IST",
+  "updated_at": "2026-12-31 23:20 IST",
   "jobs": [
     {
-      "id": "54567c0edb87",
-      "title": "Fund Accounting Analyst",
-      "company": "Citi",
-      "location": "MH, India",
-      "city_group": "India",
-      "source": "Indeed",
-      "match": 93,
+      "id": "digest-acuity-fa-ggn",
+      "title": "Associate – Fund Accounting",
+      "company": "Acuity Analytics (Acuity Knowledge Partners)",
+      "location": "Gurugram, HR (Hybrid)",
+      "city_group": "Delhi NCR",
+      "source": "Naukri",
+      "match": 96,
       "date": "2026-12-31",
-      "url": "https://in.indeed.com/viewjob?jk=8138659f2b074365",
-      "note": "Job Overview The Fund Accounting Analyst is an entry level position responsible for assisting in a ..."
+      "url": "https://www.naukri.com/job-listings-associate-fund-accounting-acuity-knowledge-partners-gurugram-2-to-4-years-111126506202",
+      "note": "2-4 yrs · ₹7-11 LPA · PE/Mutual fund extraction, NAV calculation, capital calls & portfolio KPIs.",
+      "jd": "**Role Overview**\nDirect-payroll, MBA-eligible Fund Accounting opening in Gurugram (Hybrid).\n\n- **Experience:** 2–4 yrs (fits 3.2 yrs relevant Fund/NAV Ops)\n- **Est. CTC:** ₹7–11 LPA\n- **Posted:** Recent\n- **Eligibility:** MBA Finance (Non-CA) · Direct Payroll\n\n### Key Profile Match\n- PE / Mutual fund literature extraction\n- NAV calculation\n- Capital calls & distributions\n- Portfolio KPIs / IRR tracking"
+    },
+    {
+      "id": "digest-acuity-ir-ggn",
+      "title": "Investor Reporting Professional – Private Markets",
+      "company": "Acuity Knowledge Services",
+      "location": "Gurugram, HR (Hybrid)",
+      "city_group": "Delhi NCR",
+      "source": "Naukri",
+      "match": 94,
+      "date": "2026-12-28",
+      "url": "https://www.naukri.com/job-listings-investor-reporting-professional-private-markets-acuity-knowledge-services-india-private-limited-gurugram-4-to-7-years-281226909767",
+      "note": "4-7 yrs · ₹8-12 LPA · Quarterly investor reporting, NAV & distribution statements, portfolio validation.",
+      "jd": "**Role Overview**\nDirect-payroll Private Markets Investor Reporting role in Gurugram (Hybrid).\n\n- **Experience:** 4–7 yrs (fits 4.0 yrs overall)\n- **Est. CTC:** ₹8–12 LPA\n- **Posted:** Dec 28, 2026\n- **Eligibility:** MBA Finance (Non-CA) · Direct Payroll\n\n### Key Profile Match\n- Quarterly investor reporting\n- Quarterly NAV & distribution statements\n- Portfolio validation & Excel analytics"
     },
     {
       "id": "citi-asset-servicing-pune",
@@ -26,6 +40,32 @@
       "note": "Strong match for mutual fund asset servicing, Bloomberg Terminal, and equity/fixed-income classification."
     },
     {
+      "id": "digest-spglobal-spec-ops-ggn",
+      "title": "Specialist, Operations (Fixed Income & Capital Markets)",
+      "company": "S&P Global Market Intelligence",
+      "location": "Gurugram, HR (Hybrid)",
+      "city_group": "Delhi NCR",
+      "source": "Naukri",
+      "match": 92,
+      "date": "2026-12-24",
+      "url": "https://www.naukri.com/job-listings-specialist-operations-s-p-capital-iq-india-pvt-ltd-gurugram-2-to-3-years-241226917568",
+      "note": "2-3 yrs · ₹7-10 LPA · Trade validation, corporate actions, security data verification across debt & equity.",
+      "jd": "**Role Overview**\nDirect-payroll Specialist, Operations role at S&P Global Market Intelligence in Gurugram (Hybrid).\n\n- **Experience:** 2–3 yrs\n- **Est. CTC:** ₹7–10 LPA\n- **Posted:** Dec 24, 2026\n- **Eligibility:** MBA Finance (Non-CA) · Direct Payroll\n\n### Key Profile Match\n- Trade validation & corporate actions processing\n- Security data verification\n- Asset servicing across debt & equity"
+    },
+    {
+      "id": "digest-spglobal-assoc-ops-ggn",
+      "title": "Associate, Operations (Asset Servicing & Settlements)",
+      "company": "S&P Global Market Intelligence",
+      "location": "Gurugram, HR (Hybrid)",
+      "city_group": "Delhi NCR",
+      "source": "Naukri",
+      "match": 91,
+      "date": "2026-12-18",
+      "url": "https://www.naukri.com/job-listings-associate-operations-s-p-capital-iq-india-pvt-ltd-gurugram-2-to-5-years-181226913854",
+      "note": "2-5 yrs · ₹7-11 LPA · Trade settlement, daily reconciliation across Loans, Bonds, Equities, CDS.",
+      "jd": "**Role Overview**\nDirect-payroll Asset Servicing & Settlements Associate at S&P Global in Gurugram (Hybrid).\n\n- **Experience:** 2–5 yrs\n- **Est. CTC:** ₹7–11 LPA\n- **Posted:** Dec 18, 2026\n- **Eligibility:** MBA Finance (Non-CA) · Direct Payroll\n\n### Key Profile Match\n- Trade settlement processing\n- Daily transaction reconciliation across Loans, Bonds, Equities, CDS\n- Break resolution"
+    },
+    {
       "id": "citi-fund-accounting-pune",
       "title": "Fund Accounting Analyst (Multiple Pune Openings)",
       "company": "Citi",
@@ -36,6 +76,45 @@
       "date": "2026-12-31",
       "url": "https://jobs.citi.com/location/pune-jobs/287/1269750-1264418-8133375-1259229/4",
       "note": "Direct fit for Fund Accounting Analyst roles (skip C12 senior postings requiring 5-8+ yrs)."
+    },
+    {
+      "id": "digest-ameriprise-cash-noida",
+      "title": "Cash & Reconciliation Analyst",
+      "company": "Ameriprise Financial",
+      "location": "Noida, UP (Delhi NCR)",
+      "city_group": "Delhi NCR",
+      "source": "Naukri",
+      "match": 90,
+      "date": "2026-12-16",
+      "url": "https://www.naukri.com/job-listings-cash-analyst-ameriprise-financial-noida-1-to-3-years-161226502686",
+      "note": "1-3 yrs · ₹6-9 LPA · IBOR maintenance, fund accounting reconciliations, cash & position variance resolution.",
+      "jd": "**Role Overview**\nDirect-payroll Cash & Reconciliation Analyst at Ameriprise Financial in Noida (Delhi NCR).\n\n- **Experience:** 1–3 yrs\n- **Est. CTC:** ₹6–9 LPA\n- **Posted:** Dec 16, 2026\n- **Eligibility:** MBA Finance (Non-CA) · Direct Payroll\n\n### Key Profile Match\n- Investment Book of Record (IBOR) maintenance\n- Fund accounting reconciliations\n- Cash and position variance resolution"
+    },
+    {
+      "id": "digest-nt-hedge-fa-blr",
+      "title": "Senior Analyst, Hedge Fund Accounting",
+      "company": "Northern Trust",
+      "location": "Bangalore, KA (Hybrid)",
+      "city_group": "Bangalore",
+      "source": "Company Careers",
+      "match": 89,
+      "date": "2026-12-30",
+      "url": "https://ntrs.wd1.myworkdayjobs.com/northerntrust",
+      "note": "3-5 yrs · ₹9-14 LPA · Daily NAV, hedge fund accounting, journal entries, P&L / balance sheet validation.",
+      "jd": "**Role Overview**\nDirect-payroll Senior Analyst, Hedge Fund Accounting at Northern Trust in Bangalore (Hybrid).\n\n- **Experience:** 3–5 yrs\n- **Est. CTC:** ₹9–14 LPA\n- **Posted:** Dec 30, 2026\n- **Eligibility:** MBA Finance (Non-CA) · Direct Payroll\n\n### Key Profile Match\n- Daily NAV calculation & hedge fund accounting\n- Journal entries, P&L / balance sheet validation\n- Portfolio pricing & break resolution"
+    },
+    {
+      "id": "digest-saxo-posttrade-ggn",
+      "title": "Post Trade Analyst",
+      "company": "Saxo Bank",
+      "location": "Gurugram, HR (On-site/Hybrid)",
+      "city_group": "Delhi NCR",
+      "source": "Naukri",
+      "match": 88,
+      "date": "2026-12-31",
+      "url": "https://www.naukri.com/job-listings-post-trade-analyst-saxo-bank-gurugram-1-to-5-years-201126503985",
+      "note": "1-5 yrs · ₹6-8.5 LPA · Post-execution trade validation, multi-asset reconciliations, corporate actions.",
+      "jd": "**Role Overview**\nDirect-payroll Post Trade Analyst at Saxo Bank in Gurugram (On-site/Hybrid).\n\n- **Experience:** 1–5 yrs\n- **Est. CTC:** ₹6–8.5 LPA\n- **Status:** Active Dec 2026\n- **Eligibility:** MBA Finance (Non-CA) · Direct Payroll\n\n### Key Profile Match\n- Post-execution trade validation\n- Multi-asset portfolio reconciliations\n- Corporate actions & trade reporting"
     },
     {
       "id": "northern-trust-pune",
@@ -50,16 +129,17 @@
       "note": "Major Pune center (3,000+ staff) for Asset Servicing & Fund Accounting."
     },
     {
-      "id": "c6d86d77610d",
-      "title": "Fund Accounting Sr Analyst - C12 - PUNE",
-      "company": "Citi",
-      "location": "MH, India",
-      "city_group": "India",
-      "source": "Indeed",
+      "id": "digest-clientassoc-inv-ggn",
+      "title": "Analyst / Associate – Investment Advisory & Research",
+      "company": "Client Associates",
+      "location": "Gurugram, HR (On-site)",
+      "city_group": "Delhi NCR",
+      "source": "Naukri",
       "match": 87,
       "date": "2026-12-31",
-      "url": "https://in.indeed.com/viewjob?jk=054c138da838389c",
-      "note": "Job Overview The Fund Accounting Senior Analyst is an intermediate level position responsible for p..."
+      "url": "https://www.naukri.com/job-listings-analyst-associate-investment-research-advisory-clientassociates-gurugram-4-to-6-years-211126502399",
+      "note": "2-6 yrs · ₹8-14 LPA · Mutual fund & equity portfolio data validation, Bloomberg/FactSet, NAV reporting.",
+      "jd": "**Role Overview**\nDirect-payroll Investment Advisory & Research role at Client Associates in Gurugram.\n\n- **Experience:** 2–6 yrs\n- **Est. CTC:** ₹8–14 LPA\n- **Status:** Active Dec 2026\n- **Eligibility:** MBA Finance (Non-CA) · Direct Payroll\n\n### Key Profile Match\n- Mutual fund & equity portfolio data validation\n- Bloomberg / FactSet analytics\n- NAV reporting & financial modelling"
     },
     {
       "id": "bny-fund-accounting-pune",
@@ -74,6 +154,45 @@
       "note": "Great match for Wipro mutual fund reporting & MFMH holdings background."
     },
     {
+      "id": "digest-nt-ta-blr-r165504",
+      "title": "Senior Analyst (Transfer Agency & Investor Operations)",
+      "company": "Northern Trust",
+      "location": "Bangalore, KA (Ref: R165504)",
+      "city_group": "Bangalore",
+      "source": "Company Careers",
+      "match": 86,
+      "date": "2026-12-28",
+      "url": "https://ntrs.wd1.myworkdayjobs.com/northerntrust/job/Bangalore-India/Senior-Analyst_R165504",
+      "note": "3-6 yrs · ₹8-13 LPA · Asset servicing, investor transaction processing, control adherence & reporting.",
+      "jd": "**Role Overview**\nDirect-payroll Transfer Agency & Investor Operations role at Northern Trust (Bangalore).\n\n- **Ref ID:** R165504\n- **Experience:** 3–6 yrs\n- **Est. CTC:** ₹8–13 LPA\n- **Posted:** Dec 28, 2026\n- **Eligibility:** MBA Finance (Non-CA) · Direct Payroll\n\n### Key Profile Match\n- Asset servicing & investor transaction processing\n- Control adherence & operational reporting\n- Stakeholder coordination"
+    },
+    {
+      "id": "digest-citco-ops-mum",
+      "title": "Operations Analyst – Reconciliations & Asset Servicing",
+      "company": "Citco Group",
+      "location": "Mumbai, MH (Hybrid)",
+      "city_group": "Mumbai",
+      "source": "Naukri",
+      "match": 85,
+      "date": "2026-12-28",
+      "url": "https://www.naukri.com/job-listings-operations-analyst-reconciliations-citco-mumbai-2-to-7-years-281226503221",
+      "note": "2-7 yrs · ₹8-13 LPA · Daily P&L & NAV reporting, cash/position reconciliations across equities & debt.",
+      "jd": "**Role Overview**\nDirect-payroll Operations Analyst at Citco Group in Mumbai (Hybrid).\n\n- **Experience:** 2–7 yrs\n- **Est. CTC:** ₹8–13 LPA\n- **Posted:** Dec 28, 2026\n- **Eligibility:** MBA Finance (Non-CA) · Direct Payroll\n\n### Key Profile Match\n- Daily P&L and NAV reporting\n- Cash & position reconciliations across equities, fixed income, debt, and private equity"
+    },
+    {
+      "id": "digest-statestreet-alpha-r802334",
+      "title": "Alpha Portfolio Services – Middle Office – Senior Associate",
+      "company": "State Street Global Delivery",
+      "location": "India Hubs (Ref: R-802334)",
+      "city_group": "India",
+      "source": "Company Careers",
+      "match": 84,
+      "date": "2026-12-31",
+      "url": "https://careers.statestreet.com/global/en/job/STSTGLOBALR802334EXTERNALENGLOBAL/Alpha-Portfolio-Services-Middle-Office-Senior-Associate",
+      "note": "1-3 yrs · ₹8-12 LPA · Middle office trade ops, IBOR & portfolio static data, CRIMS reconciliation.",
+      "jd": "**Role Overview**\nDirect-payroll Middle Office Senior Associate at State Street Global Delivery.\n\n- **Ref ID:** R-802334\n- **Experience:** 1–3 yrs\n- **Est. CTC:** ₹8–12 LPA\n- **Status:** Active Dec 2026\n- **Eligibility:** MBA Finance (Non-CA) · Direct Payroll\n\n### Key Profile Match\n- Middle office trade operations\n- IBOR and portfolio static data maintenance\n- CRIMS reconciliation & asset servicing"
+    },
+    {
       "id": "genpact-nav-ncr",
       "title": "Regulatory Reporting / Fund Accountant",
       "company": "Genpact",
@@ -86,6 +205,19 @@
       "note": "Matches regulatory filings, NAV calculation, and 4 yrs financial services experience."
     },
     {
+      "id": "digest-statestreet-altloan-r801859",
+      "title": "Alternative Investments Loan Operations – Senior Associate",
+      "company": "State Street",
+      "location": "India Hubs (Ref: R-801859)",
+      "city_group": "India",
+      "source": "Company Careers",
+      "match": 83,
+      "date": "2026-12-31",
+      "url": "https://careers.statestreet.com/global/en/job/STSTGLOBALR801859EXTERNALENGLOBAL/Alternative-Investments-Loan-Operations-Senior-Associate",
+      "note": "2-3 yrs · ₹8-12 LPA · Trade file processing, loan lifecycle, NAV liaison, daily reconciliation breaks.",
+      "jd": "**Role Overview**\nDirect-payroll Alternative Investments Loan Operations Senior Associate at State Street.\n\n- **Ref ID:** R-801859\n- **Experience:** 2–3 yrs\n- **Est. CTC:** ₹8–12 LPA\n- **Status:** Active Dec 2026\n- **Eligibility:** MBA Finance (Non-CA) · Direct Payroll\n\n### Key Profile Match\n- Trade file processing & loan lifecycle management\n- NAV liaison\n- Daily reconciliation break resolution"
+    },
+    {
       "id": "naukri-asset-servicing-pune",
       "title": "Asset Servicing Jobs in Pune (Latest)",
       "company": "Multiple (BNY, Citi, NT)",
@@ -96,18 +228,6 @@
       "date": "2026-12-31",
       "url": "https://www.naukri.com/asset-servicing-jobs-in-pune?jobAge=1",
       "note": "Filtered to last 24 hours — tap Apply early while listings are fresh."
-    },
-    {
-      "id": "3eb984f2c483",
-      "title": "Sr. Specialist - F&A - R2R 4C",
-      "company": "Genpact",
-      "location": "UP, India",
-      "city_group": "India",
-      "source": "Indeed",
-      "match": 82,
-      "date": "2026-12-31",
-      "url": "https://in.indeed.com/viewjob?jk=1df11803d25f512a",
-      "note": "Sr. Specialist - F&A - R2R Ready to turn bold ideas into real-world impact? At Genpact, we don’t just adapt to chang..."
     },
     {
       "id": "naukri-mf-ops-pune",
@@ -132,18 +252,6 @@
       "date": "2026-12-31",
       "url": "https://www.naukri.com/fund-accounting-jobs-in-delhi-ncr?jobAge=1",
       "note": "Local NCR options without relocating."
-    },
-    {
-      "id": "78a904ed7532",
-      "title": "Specialist - F&A - R2R 4B",
-      "company": "Genpact",
-      "location": "UP, India",
-      "city_group": "India",
-      "source": "Indeed",
-      "match": 78,
-      "date": "2026-12-31",
-      "url": "https://in.indeed.com/viewjob?jk=e5815d136d5ba714",
-      "note": "Specialist - F&A - R2R Ready to turn bold ideas into real-world impact? At Genpact, we don’t just adapt to change, w..."
     },
     {
       "id": "3d54c2a1ff47",
@@ -171,31 +279,6 @@
       "jd": ""
     },
     {
-      "id": "f5edfcf773b9",
-      "title": "Private Equity / Real Asset Fund Accounting - Gurgaon",
-      "company": "ACCA Careers",
-      "location": "Gurgaon, Haryana, India",
-      "city_group": "Delhi NCR",
-      "source": "LinkedIn",
-      "match": 71,
-      "date": "2026-12-31",
-      "url": "https://www.linkedin.com/jobs/view/4507586653",
-      "note": "nan",
-      "jd": "nan"
-    },
-    {
-      "id": "f500cb082408",
-      "title": "Branch Manager",
-      "company": "Bharat HR",
-      "location": "MH, India",
-      "city_group": "India",
-      "source": "Indeed",
-      "match": 65,
-      "date": "2026-12-31",
-      "url": "https://in.indeed.com/viewjob?jk=9b88c463220841d7",
-      "note": "* Position: Branch Manager * Department: Sales & Operations * Industry: Stock Broking * Experience Require..."
-    },
-    {
       "id": "410b336e460d",
       "title": "Trade & Transaction Reporting Analyst (Regulatory Reporting)",
       "company": "S&P Global",
@@ -206,19 +289,6 @@
       "date": "2026-12-31",
       "url": "https://www.linkedin.com/jobs/view/4499327900",
       "note": "nan"
-    },
-    {
-      "id": "e89274df2b79",
-      "title": "Senior Manager/Manager - Fund Accounting",
-      "company": "Oister Global",
-      "location": "Gurugram, Haryana, India",
-      "city_group": "Delhi NCR",
-      "source": "LinkedIn",
-      "match": 65,
-      "date": "2026-12-31",
-      "url": "https://www.linkedin.com/jobs/view/4506531174",
-      "note": "nan",
-      "jd": "nan"
     },
     {
       "id": "030c8b927c19",
@@ -232,30 +302,6 @@
       "url": "https://www.linkedin.com/jobs/view/4505862028",
       "note": "nan",
       "jd": "nan"
-    },
-    {
-      "id": "aa9b40777c55",
-      "title": "Associate - F&A - R2R 5A",
-      "company": "Genpact",
-      "location": "UP, India",
-      "city_group": "India",
-      "source": "Indeed",
-      "match": 64,
-      "date": "2026-12-31",
-      "url": "https://in.indeed.com/viewjob?jk=54dddf68f7d55545",
-      "note": "Associate - F&A - R2R Ready to turn bold ideas into real-world impact? At Genpact, we don’t just adapt to change, we..."
-    },
-    {
-      "id": "9cbfb91835bb",
-      "title": "FS RC - MS EY COMPLY and RVS- US Regulatory Reporting WAM - Manager",
-      "company": "EY",
-      "location": "Pune City, Maharashtra, India",
-      "city_group": "Pune",
-      "source": "LinkedIn",
-      "match": 63,
-      "date": "2026-12-31",
-      "url": "https://www.linkedin.com/jobs/view/4497959139",
-      "note": "nan"
     },
     {
       "id": "a35b2c60413b",
