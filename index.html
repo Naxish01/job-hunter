@@ -1050,7 +1050,7 @@
         `Company: ${job.company}`,
         `Location: ${job.location}`,
         `Source: ${getSourceLabel(job)}`,
-        `Highlight: 4 yrs finance experience (3+ yrs Mutual Fund Reporting, MFMH, NAV, GAAP, regulatory filings, Bloomberg Terminal), MBA Finance (AMU), Immediate Joiner, open to relocate to Pune.`
+        `Highlight: 3.2 yrs relevant experience (Fund/NAV Ops, Mutual Fund Reporting, MFMH, GAAP, regulatory filings, Bloomberg Terminal), 4.0 yrs overall financial services, MBA Finance (AMU, Non-CA), Immediate Joiner, open to Delhi NCR & Pune.`
       ];
       if (job.jd) {
         parts.push("", "Job Description:", cleanText(job.jd).slice(0, 8000));
@@ -1150,6 +1150,17 @@
 
       // Premium-style Fit Breakdown Card
       const fit = analyzeFit(job);
+      const expText = extractExp(job);
+      let expBadge = "";
+      if (expText) {
+        const minM = expText.match(/(\d+)/);
+        const minY = minM ? parseInt(minM[1], 10) : 0;
+        if (minY <= 4) {
+          expBadge = `<span class="tag chip-match">✓ Exp Fit (${escapeHtml(expText)} vs 3.2–4 yrs)</span>`;
+        } else {
+          expBadge = `<span class="tag chip-gap">⚠ Stretch (${escapeHtml(expText)} vs 3.2–4 yrs)</span>`;
+        }
+      }
       const matchedHtml = fit.matched.length
         ? fit.matched.map(s => `<span class="tag chip-match">✓ ${escapeHtml(s)}</span>`).join("")
         : `<span class="tag">General finance alignment</span>`;
@@ -1161,6 +1172,7 @@
           <span>Your Fit vs. This JD</span>
           <span class="pro-tier ${fit.tierClass}">${fit.tierLabel}</span>
         </div>
+        ${expBadge ? `<div class="pro-row"><div class="pro-chips">${expBadge}</div></div>` : ""}
         <div class="pro-row"><strong>Matched from your CV:</strong><div class="pro-chips">${matchedHtml}</div></div>
         ${gapsHtml}
       `;
