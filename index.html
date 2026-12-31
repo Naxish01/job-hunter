@@ -867,7 +867,10 @@
         <div id="jdMeta" class="modal-meta"></div>
         <div id="jdFitCard" class="pro-card"></div>
         <div id="jdCrmCard" class="pro-card">
-          <div class="pro-card-title"><span>📝 Application Notes &amp; Stage (Private)</span></div>
+          <div class="pro-card-title">
+            <span>📝 Application Notes &amp; Stage (Private)</span>
+            <button type="button" id="jdHide" class="btn btn-ghost btn-remove" style="padding:4px 10px;font-size:0.74rem;">✕ Remove</button>
+          </div>
           <div class="crm-grid">
             <div class="crm-field">
               <label for="crmStage">Stage</label>
@@ -1211,6 +1214,8 @@
       document.getElementById("crmStage").value = deriveStage(st);
       document.getElementById("crmFollowUp").value = st.followUp || "";
       document.getElementById("crmNotes").value = st.notes || "";
+      const jdHideBtn = document.getElementById("jdHide");
+      if (jdHideBtn) jdHideBtn.textContent = st.hidden ? "↺ Restore" : "✕ Remove";
 
       const noteClean = cleanText(job.note);
       const rawJd = job.jd && job.jd.trim()
