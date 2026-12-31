@@ -343,9 +343,16 @@ def main() -> None:
         seen_pairs.add(pair)
         added += 1
 
-    # Keep curated + top freshest/highest-match roles (max 60)
+    prev_snapshot = json.dumps(data.get("jobs", []), sort_keys=True, ensure_ascii=False)
     existing.sort(key=lambda j: (j.get("date", ""), j.get("match", 0)), reverse=True)
-    data["jobs"] = existing[:60]
+    new_jobs = existing[:60]
+    new_snapshot = json.dumps(new_jobs, sort_keys=True, ensure_ascii=False)
+
+    if added == 0 and new_snapshot == prev_snapshot:
+        print(f"No changes detected. Total stored: {len(new_jobs)}.")
+        return
+
+    data["jobs"] = new_jobs
     data["updated_at"] = UPDATED_STR
 
     out_text = json.dumps(data, indent=2, ensure_ascii=False) + "\n"

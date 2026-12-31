@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: "job-data-sync"
+  cancel-in-progress: false
+
 jobs:
   diff-jobs:
     runs-on: ubuntu-latest
