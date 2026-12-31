@@ -1,6 +1,6 @@
-# Job Hunter
+# Investment Banking Jobs
 
-A mobile-first, **Naukri-style** job search & application tracker built for **Finance & Asset Servicing** professionals (**Mutual Fund Reporting, Fund Accounting, Asset Servicing, NAV, and Regulatory Reporting**) across **Delhi NCR (priority)** and Tier-1 Pan-India GCC hubs (**Pune, Bangalore, Mumbai**).
+A mobile-first, **Naukri-style** job search & application tracker built for **Investment Banking Operations, Mutual Fund Reporting, Fund Accounting, Asset Servicing, NAV, and Regulatory Reporting** across **Delhi NCR (priority)** and Tier-1 Pan-India GCC hubs (**Pune, Bangalore, Mumbai**).
 
 ## Live App
 **[naxish01.github.io/job-hunter](https://naxish01.github.io/job-hunter/)** — Open in Chrome on Android and tap **⋮ → Add to Home screen** to use like a native app.
