@@ -141,9 +141,11 @@ def fetch_with_jobspy() -> list[dict]:
             match = score_job(title, company, desc, loc)
             if match < 60:
                 continue
-            snippet = re.sub(r"\s+", " ", desc)[:120]
-            note = snippet + ("..." if len(desc) > 120 else "") if snippet else f"Matched search: {term}"
-            jd_clean = re.sub(r"\n{3,}", "\n\n", re.sub(r"\r\n?", "\n", desc)).strip()[:4000]
+            snippet = re.sub(r"\*\*|__|[*#`]+|-{3,}|={3,}", " ", desc)
+            snippet = re.sub(r"\s+", " ", snippet).strip()[:130]
+            note = snippet + ("..." if len(desc) > 130 else "") if snippet else f"Matched search: {term}"
+            jd_clean = re.sub(r"\*\*|__|#{1,6}\s*|-{4,}|={4,}", "", desc)
+            jd_clean = re.sub(r"\n{3,}", "\n\n", re.sub(r"\r\n?", "\n", jd_clean)).strip()[:4000]
             results.append(
                 {
                     "id": make_id(company, title, url),
