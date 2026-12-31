@@ -1,105 +1,69 @@
 {
-  "updated_at": "2026-12-31T18:03:31Z",
+  "updated_at": "2026-12-31T18:53:45Z",
   "new_high_matches": [
     {
-      "id": "a28eb895d9f7",
-      "title": "Fund Accountant Staff",
-      "company": "Kaufman Rossin",
-      "location": "Gurugram, Haryana, India",
+      "id": "99d19456a8fb",
+      "title": "Fund Accountant",
+      "company": "ThoughtFocus",
+      "location": "Greater Bengaluru Area",
       "match": 98,
       "source": "LinkedIn",
-      "url": "https://www.linkedin.com/jobs/view/4458185630"
+      "url": "https://www.linkedin.com/jobs/view/4505869223"
     },
     {
-      "id": "213eb5285787",
-      "title": "Associate Finance & Investment",
-      "company": "SKG Family Office",
-      "location": "New Delhi, Delhi, India",
-      "match": 98,
-      "source": "LinkedIn",
-      "url": "https://www.linkedin.com/jobs/view/4505875489"
-    },
-    {
-      "id": "c0c19f501d0c",
-      "title": "Manager, Fund Solutions (Project) Restructuring",
-      "company": "Kroll",
-      "location": "New Delhi, Delhi, India",
-      "match": 98,
-      "source": "LinkedIn",
-      "url": "https://www.linkedin.com/jobs/view/4456504242"
-    },
-    {
-      "id": "87a859f704be",
-      "title": "Investment Operations Associate",
-      "company": "Selections HR Services Private Limited",
-      "location": "Pune City, Maharashtra, India",
-      "match": 98,
-      "source": "LinkedIn",
-      "url": "https://www.linkedin.com/jobs/view/4506895800"
-    },
-    {
-      "id": "f0cdec175776",
-      "title": "Senior Specialist, Fund/Client Accounting",
-      "company": "BNY",
-      "location": "Pune/Pimpri-Chinchwad Area",
+      "id": "54fc9143b819",
+      "title": "Tarde Lifecycle Specialist",
+      "company": "JPMorganChase",
+      "location": "Mumbai, Maharashtra, India",
       "match": 97,
       "source": "LinkedIn",
-      "url": "https://www.linkedin.com/jobs/view/4500851203"
+      "url": "https://www.linkedin.com/jobs/view/4507071158"
     },
     {
-      "id": "55394113f654",
-      "title": "Fund Accounting Sr Analyst - C12 - PUNE",
-      "company": "Citi",
+      "id": "95303b25992d",
+      "title": "Reconciliation Senior Analyst",
+      "company": "AllianceBernstein",
       "location": "Pune Division, Maharashtra, India",
-      "match": 91,
+      "match": 98,
       "source": "LinkedIn",
-      "url": "https://www.linkedin.com/jobs/view/4506737664"
+      "url": "https://www.linkedin.com/jobs/view/4497417401"
+    },
+    {
+      "id": "fbb92770078c",
+      "title": "Senior Associate",
+      "company": "SS&C Technologies",
+      "location": "Pune Division, Maharashtra, India",
+      "match": 98,
+      "source": "LinkedIn",
+      "url": "https://www.linkedin.com/jobs/view/4252374626"
+    },
+    {
+      "id": "fe28a17d3ac6",
+      "title": "Portfolio Compliance Analyst",
+      "company": "Franklin Templeton",
+      "location": "Mumbai Metropolitan Region",
+      "match": 98,
+      "source": "LinkedIn",
+      "url": "https://www.linkedin.com/jobs/view/4499856064"
+    },
+    {
+      "id": "9ab60f4c5322",
+      "title": "Fund Services.Senior Operations Analyst",
+      "company": "The Citco Group Limited",
+      "location": "Mumbai, Maharashtra, India",
+      "match": 98,
+      "source": "LinkedIn",
+      "url": "https://www.linkedin.com/jobs/view/4505096019"
+    },
+    {
+      "id": "e380006b5a6e",
+      "title": "Associate",
+      "company": "SS&C Technologies",
+      "location": "Mumbai Metropolitan Region",
+      "match": 98,
+      "source": "LinkedIn",
+      "url": "https://www.linkedin.com/jobs/view/4507060845"
     }
   ],
-  "changed_jobs": [
-    {
-      "id": "3d54c2a1ff47",
-      "title": "Senior Analyst - Fund accounting",
-      "company": "Citi",
-      "location": "Pune Division, Maharashtra, India",
-      "match": 77,
-      "source": "LinkedIn",
-      "fields_changed": [
-        "note"
-      ]
-    },
-    {
-      "id": "410b336e460d",
-      "title": "Trade & Transaction Reporting Analyst (Regulatory Reporting)",
-      "company": "S&P Global",
-      "location": "Gurugram, Haryana, India",
-      "match": 65,
-      "source": "LinkedIn",
-      "fields_changed": [
-        "note"
-      ]
-    },
-    {
-      "id": "030c8b927c19",
-      "title": "Fund Accounting Associate",
-      "company": "OpEff Technologies",
-      "location": "New Delhi, Delhi, India",
-      "match": 65,
-      "source": "LinkedIn",
-      "fields_changed": [
-        "note"
-      ]
-    },
-    {
-      "id": "a35b2c60413b",
-      "title": "FS RC-MS EY COMPLY and RVS-US Regulatory Reporting WAM-Senior",
-      "company": "EY",
-      "location": "Pune City, Maharashtra, India",
-      "match": 63,
-      "source": "LinkedIn",
-      "fields_changed": [
-        "note"
-      ]
-    }
-  ]
+  "changed_jobs": []
 }

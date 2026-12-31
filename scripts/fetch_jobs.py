@@ -177,8 +177,12 @@ def normalize_source(raw: str, url: str) -> str:
 
 
 def extract_min_years(text: str):
-    m = re.search(r"\b(\d+)\s*(?:[-–to]+\s*\d+|\+)\s*(?:yrs?|years?)\b", text or "", re.I)
-    return int(m.group(1)) if m else None
+    m = re.search(
+        r"\b(\d+(?:\.\d+)?)\s*(?:(?:[-–]|\bto\b)\s*\d+(?:\.\d+)?|\+)\s*(?:yrs?|years?)\b",
+        text or "",
+        re.I,
+    )
+    return float(m.group(1)) if m else None
 
 
 def is_excluded(title: str, company: str, desc: str, url: str, source: str) -> bool:
@@ -190,9 +194,9 @@ def is_excluded(title: str, company: str, desc: str, url: str, source: str) -> b
     text = f"{title} {company} {desc}".lower()
     if any(pat in text for pat in SKIP_TEXT_PATTERNS):
         return True
-    # Candidate has 3.2 yrs relevant / 4.0 yrs overall -> skip hard 6+ yr minimums
+    # Candidate has 3.2 yrs relevant / 4.0 yrs overall -> skip hard 5+ yr minimums
     min_yrs = extract_min_years(f"{title} {desc}")
-    if min_yrs is not None and min_yrs >= 6:
+    if min_yrs is not None and min_yrs >= 5:
         return True
     return False
 
@@ -217,8 +221,10 @@ def score_job(title: str, company: str, desc: str, loc: str) -> int:
         if kw in text:
             score += pts
     min_yrs = extract_min_years(f"{title} {desc}")
-    if min_yrs is not None and 2 <= min_yrs <= 4:
-        score += 4
+    if min_yrs is not None and min_yrs <= 3.2:
+        score += 6
+    elif min_yrs is not None and min_yrs <= 4.0:
+        score += 3
     cg = city_group(loc)
     if cg == "Delhi NCR":
         score += 8

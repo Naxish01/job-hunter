@@ -945,8 +945,8 @@
     }
     function extractExp(job) {
       const text = `${job.jd || ""} ${job.note || ""}`;
-      const m = text.match(/(\d+\s*[-–to]+\s*\d+\s*(?:yrs?|years?)|\d+\+\s*(?:yrs?|years?))/i);
-      return m ? m[1].replace(/years?/i, "yrs").replace(/\s+/g, " ").trim() : "";
+      const m = text.match(/(\d+(?:\.\d+)?\s*(?:[-–]|\bto\b)\s*\d+(?:\.\d+)?\s*(?:yrs?|years?)|\d+(?:\.\d+)?\+\s*(?:yrs?|years?))/i);
+      return m ? m[1].replace(/years?/i, "yrs").replace(/\bto\b/i, "–").replace(/\s+/g, " ").trim() : "";
     }
     function extractCtc(job) {
       const text = `${job.jd || ""} ${job.note || ""}`;
@@ -1156,12 +1156,14 @@
       const expText = extractExp(job);
       let expBadge = "";
       if (expText) {
-        const minM = expText.match(/(\d+)/);
-        const minY = minM ? parseInt(minM[1], 10) : 0;
-        if (minY <= 4) {
-          expBadge = `<span class="tag chip-match">✓ Exp Fit (${escapeHtml(expText)} vs 3.2–4 yrs)</span>`;
+        const minM = expText.match(/(\d+(?:\.\d+)?)/);
+        const minY = minM ? parseFloat(minM[1]) : 0;
+        if (minY <= 3.2) {
+          expBadge = `<span class="tag chip-match">✓ Exp Fit (${escapeHtml(expText)} · 3.2 yrs rel.)</span>`;
+        } else if (minY <= 4.0) {
+          expBadge = `<span class="tag" style="background:var(--blue-bg);color:var(--blue-fg);border-color:transparent">✓ Fits Overall (${escapeHtml(expText)} · 4.0 yrs)</span>`;
         } else {
-          expBadge = `<span class="tag chip-gap">⚠ Stretch (${escapeHtml(expText)} vs 3.2–4 yrs)</span>`;
+          expBadge = `<span class="tag chip-gap">⚠ Stretch (${escapeHtml(expText)} vs 3.2 rel. / 4.0 overall)</span>`;
         }
       }
       const matchedHtml = fit.matched.length
