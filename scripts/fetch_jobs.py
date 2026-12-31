@@ -143,6 +143,7 @@ def fetch_with_jobspy() -> list[dict]:
                 continue
             snippet = re.sub(r"\s+", " ", desc)[:120]
             note = snippet + ("..." if len(desc) > 120 else "") if snippet else f"Matched search: {term}"
+            jd_clean = re.sub(r"\n{3,}", "\n\n", re.sub(r"\r\n?", "\n", desc)).strip()[:4000]
             results.append(
                 {
                     "id": make_id(company, title, url),
@@ -155,6 +156,7 @@ def fetch_with_jobspy() -> list[dict]:
                     "date": TODAY_STR,
                     "url": url,
                     "note": note,
+                    "jd": jd_clean,
                 }
             )
     return results

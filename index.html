@@ -195,16 +195,16 @@
     }
     .sub-actions {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1fr 1fr;
       gap: 8px;
     }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 10px 12px;
+      padding: 10px 10px;
       border-radius: 10px;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 700;
       text-decoration: none;
       border: 1px solid var(--border);
@@ -228,6 +228,75 @@
       border-radius: 14px;
       border: 1px dashed var(--border);
     }
+    /* JD Viewer Bottom Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 60;
+      padding: 0;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%;
+      max-width: 720px;
+      max-height: 85vh;
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 20px 20px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 -8px 30px rgba(0,0,0,0.2);
+    }
+    .modal-header {
+      padding: 14px 16px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .modal-title { margin: 0; font-size: 1.05rem; font-weight: 700; }
+    .modal-sub { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted); }
+    .modal-close {
+      border: none;
+      background: var(--chip-bg);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+    .modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+    .modal-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      font-size: 0.76rem;
+    }
+    .modal-footer {
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 8px;
+      background: var(--surface);
+    }
     #toast {
       position: fixed;
       bottom: 20px;
@@ -242,7 +311,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease;
-      z-index: 50;
+      z-index: 80;
       white-space: nowrap;
     }
     #toast.show { opacity: 1; }
@@ -296,12 +365,33 @@
     </footer>
   </main>
 
+  <div id="jdModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="jdTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h2 id="jdTitle" class="modal-title">Job Description</h2>
+          <p id="jdSub" class="modal-sub"></p>
+        </div>
+        <button id="jdClose" class="modal-close" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <div id="jdMeta" class="modal-meta"></div>
+        <div id="jdText"></div>
+      </div>
+      <div class="modal-footer">
+        <a id="jdApply" class="btn btn-primary" href="#" target="_blank" rel="noopener">Apply Now ↗</a>
+        <button id="jdCopy" class="btn">Copy JD for Gemini</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast">Copied!</div>
 
   <script>
     const STATE_KEY = "job_hunter_status_v1";
     let allJobs = [];
     let currentFilter = "all";
+    let activeJdJob = null;
 
     function loadState() {
       try { return JSON.parse(localStorage.getItem(STATE_KEY) || "{}"); }
@@ -327,19 +417,54 @@
       }[m]));
     }
     function copyPrompt(job) {
-      const prompt = [
+      const parts = [
         `Write a short, confident 5-line application email / LinkedIn message for the role below using my CV.`,
         `Role: ${job.title}`,
         `Company: ${job.company}`,
         `Location: ${job.location}`,
         `Highlight: 4 yrs finance experience (3+ yrs Mutual Fund Reporting, MFMH, NAV, GAAP, regulatory filings, Bloomberg Terminal), MBA Finance (AMU), Immediate Joiner, open to relocate to Pune.`
-      ].join("\n");
-      navigator.clipboard.writeText(prompt).then(() => {
+      ];
+      if (job.jd) {
+        parts.push("", "Job Description:", job.jd.slice(0, 1800));
+      }
+      navigator.clipboard.writeText(parts.join("\n")).then(() => {
         showToast("Copied! Paste into Gemini Pro app");
       }).catch(() => {
         showToast("Could not copy automatically");
       });
     }
+    function openJd(job) {
+      activeJdJob = job;
+      document.getElementById("jdTitle").textContent = job.title || "Job Description";
+      document.getElementById("jdSub").textContent = job.company || "";
+      document.getElementById("jdMeta").innerHTML = `
+        <span class="${badgeClass(job.match || 0)}">${job.match || 0}% Match</span>
+        <span class="tag">📍 ${escapeHtml(job.location)}</span>
+        <span class="tag">${escapeHtml(job.source)}</span>
+        <span class="tag">🕒 ${escapeHtml(job.date)}</span>
+      `;
+      const fallback = job.note
+        ? `${job.note}\n\n(Full text isn't stored for this link yet — tap "Apply Now ↗" to read the full posting directly on the company/job site.)`
+        : `No saved description yet — tap "Apply Now ↗" to read the full posting directly.`;
+      document.getElementById("jdText").textContent = job.jd && job.jd.trim() ? job.jd : fallback;
+      document.getElementById("jdApply").href = job.url || "#";
+      document.getElementById("jdModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function closeJd() {
+      document.getElementById("jdModal").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+    document.getElementById("jdClose").addEventListener("click", closeJd);
+    document.getElementById("jdModal").addEventListener("click", e => {
+      if (e.target.id === "jdModal") closeJd();
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeJd();
+    });
+    document.getElementById("jdCopy").addEventListener("click", () => {
+      if (activeJdJob) copyPrompt(activeJdJob);
+    });
     function toggleStatus(id, type) {
       const state = loadState();
       if (!state[id]) state[id] = {};
@@ -361,7 +486,7 @@
       const state = loadState();
       const q = document.getElementById("searchBox").value.trim().toLowerCase();
       const filtered = allJobs.filter(j => {
-        const hay = `${j.title} ${j.company} ${j.location} ${j.source} ${j.note}`.toLowerCase();
+        const hay = `${j.title} ${j.company} ${j.location} ${j.source} ${j.note} ${j.jd || ""}`.toLowerCase();
         if (q && !hay.includes(q)) return false;
         const st = state[j.id] || {};
         switch (currentFilter) {
@@ -407,11 +532,13 @@
             <button class="btn" data-copy>Copy for Gemini</button>
           </div>
           <div class="sub-actions">
+            <button class="btn" data-jd>View JD</button>
             <button class="btn ${st.saved ? "btn-active-saved" : ""}" data-save>${st.saved ? "★ Saved" : "☆ Save"}</button>
-            <button class="btn ${st.applied ? "btn-active-applied" : ""}" data-apply>${st.applied ? "✓ Applied" : "Mark Applied"}</button>
+            <button class="btn ${st.applied ? "btn-active-applied" : ""}" data-apply>${st.applied ? "✓ Applied" : "Applied"}</button>
           </div>
         `;
         card.querySelector("[data-copy]").addEventListener("click", () => copyPrompt(j));
+        card.querySelector("[data-jd]").addEventListener("click", () => openJd(j));
         card.querySelector("[data-save]").addEventListener("click", () => toggleStatus(j.id, "saved"));
         card.querySelector("[data-apply]").addEventListener("click", () => toggleStatus(j.id, "applied"));
         list.appendChild(card);
