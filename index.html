@@ -640,6 +640,79 @@
     .jd-md li { margin-bottom: 5px; }
     .jd-md strong { color: var(--text); }
     .jd-md hr { border: none; border-top: 1px solid var(--border); margin: 12px 0; }
+    .pro-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .pro-card-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .pro-tier {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+    .pro-row { margin-top: 6px; font-size: 0.78rem; color: var(--text-secondary); }
+    .pro-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+    .chip-match { background: var(--green-bg); color: var(--green-fg); border-color: transparent; }
+    .chip-gap { background: var(--amber-bg); color: var(--amber-fg); border-color: transparent; }
+    .crm-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .crm-field label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .crm-field select, .crm-field input, .crm-field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.83rem;
+      font-family: inherit;
+      outline: none;
+    }
+    .crm-field textarea { min-height: 62px; resize: vertical; }
+    .crm-field select:focus, .crm-field input:focus, .crm-field textarea:focus { border-color: var(--brand); }
+    .stage-pill {
+      background: var(--brand-soft);
+      color: var(--brand);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .export-btn {
+      margin-top: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--brand);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
     .modal-footer {
       padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
       border-top: 1px solid var(--border);
@@ -737,7 +810,8 @@
 
     <footer>
       Direct-payroll &amp; MBA-eligible roles only · Indeed excluded · Auto-updated by GitHub Actions.<br />
-      Your Saved &amp; Applied marks stay private on your device.
+      Your Saved, Applied &amp; Notes stay private on your device.<br />
+      <button type="button" id="exportCsvBtn" class="export-btn">📤 Export My Tracker (CSV)</button>
     </footer>
   </main>
 
@@ -763,6 +837,32 @@
       </div>
       <div class="modal-body">
         <div id="jdMeta" class="modal-meta"></div>
+        <div id="jdFitCard" class="pro-card"></div>
+        <div id="jdCrmCard" class="pro-card">
+          <div class="pro-card-title"><span>📝 Application Notes &amp; Stage (Private)</span></div>
+          <div class="crm-grid">
+            <div class="crm-field">
+              <label for="crmStage">Stage</label>
+              <select id="crmStage">
+                <option value="New">New</option>
+                <option value="Saved">Saved</option>
+                <option value="Applied">Applied</option>
+                <option value="Recruiter Call">Recruiter Call</option>
+                <option value="Interview">Interview</option>
+                <option value="Offer">Offer</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
+            <div class="crm-field">
+              <label for="crmFollowUp">Follow-up Date</label>
+              <input id="crmFollowUp" type="date" />
+            </div>
+          </div>
+          <div class="crm-field">
+            <label for="crmNotes">Private Notes (HR name, CTC discussed, next step)</label>
+            <textarea id="crmNotes" placeholder="e.g. Recruiter called, hybrid 3 days, follow up Monday..."></textarea>
+          </div>
+        </div>
         <div id="jdText" class="jd-md"></div>
       </div>
       <div class="modal-footer">
@@ -980,6 +1080,53 @@
       }
     }
 
+    const CV_SKILLS = [
+      { label: "Mutual Fund", keys: ["mutual fund", "mfmh"] },
+      { label: "Fund Accounting", keys: ["fund accounting"] },
+      { label: "Asset Servicing", keys: ["asset servicing"] },
+      { label: "NAV", keys: ["nav ", "nav,", "nav)", "(nav", "net asset value"] },
+      { label: "GAAP", keys: ["gaap"] },
+      { label: "Regulatory Reporting", keys: ["regulatory reporting", "regulatory filing", "investor reporting"] },
+      { label: "Portfolio / Holdings", keys: ["portfolio", "holdings"] },
+      { label: "Equity", keys: ["equity", "equities"] },
+      { label: "Fixed Income", keys: ["fixed income", "bonds", "debt"] },
+      { label: "Reconciliations", keys: ["reconciliation", "reconciliations"] },
+      { label: "Bloomberg", keys: ["bloomberg"] },
+      { label: "Excel / Reporting", keys: ["excel", "financial report"] },
+      { label: "Corporate Actions", keys: ["corporate action"] },
+      { label: "Private Markets", keys: ["private equity", "hedge fund", "alternative investment"] },
+    ];
+    const WATCH_GAPS = [
+      { label: "SQL / Python", keys: ["sql", "python"] },
+      { label: "VBA / Macros", keys: ["vba"] },
+      { label: "Aladdin", keys: ["aladdin"] },
+      { label: "Investran / iLevel", keys: ["investran", "ilevel"] },
+      { label: "WSO / DealCloud", keys: ["wso", "dealcloud"] },
+      { label: "CFA / FRM", keys: ["cfa", "frm"] },
+    ];
+
+    function analyzeFit(job) {
+      const text = ` ${job.title || ""} ${job.note || ""} ${job.jd || ""} `.toLowerCase();
+      const matched = CV_SKILLS.filter(s => s.keys.some(k => text.includes(k))).map(s => s.label);
+      const gaps = WATCH_GAPS.filter(s => s.keys.some(k => text.includes(k))).map(s => s.label);
+      const score = job.match || 0;
+      const tier = score >= 88 ? ["🏆 Top Match", "badge-high"] : score >= 78 ? ["⭐ Strong Fit", "badge-mid"] : ["Good Fit", "badge-low"];
+      return { matched, gaps, tierLabel: tier[0], tierClass: tier[1] };
+    }
+
+    function deriveStage(st) {
+      if (st.stage) return st.stage;
+      if (st.applied) return "Applied";
+      if (st.saved) return "Saved";
+      return "New";
+    }
+
+    function isFollowUpDue(st) {
+      if (!st || !st.followUp) return false;
+      const today = new Date().toISOString().slice(0, 10);
+      return st.followUp <= today;
+    }
+
     function openJd(job) {
       activeJdJob = job;
       const st = loadState()[job.id] || {};
@@ -1000,6 +1147,29 @@
         <span class="tag">🕒 ${escapeHtml(job.date)}</span>
         ${changed ? `<span class="badge-changed">⚠ Updated after apply</span>` : ""}
       `;
+
+      // Premium-style Fit Breakdown Card
+      const fit = analyzeFit(job);
+      const matchedHtml = fit.matched.length
+        ? fit.matched.map(s => `<span class="tag chip-match">✓ ${escapeHtml(s)}</span>`).join("")
+        : `<span class="tag">General finance alignment</span>`;
+      const gapsHtml = fit.gaps.length
+        ? `<div class="pro-row"><strong>Mention / prep for:</strong><div class="pro-chips">${fit.gaps.map(s => `<span class="tag chip-gap">+ ${escapeHtml(s)}</span>`).join("")}</div></div>`
+        : "";
+      document.getElementById("jdFitCard").innerHTML = `
+        <div class="pro-card-title">
+          <span>Your Fit vs. This JD</span>
+          <span class="pro-tier ${fit.tierClass}">${fit.tierLabel}</span>
+        </div>
+        <div class="pro-row"><strong>Matched from your CV:</strong><div class="pro-chips">${matchedHtml}</div></div>
+        ${gapsHtml}
+      `;
+
+      // Notion-style CRM Stage, Follow-up & Notes
+      document.getElementById("crmStage").value = deriveStage(st);
+      document.getElementById("crmFollowUp").value = st.followUp || "";
+      document.getElementById("crmNotes").value = st.notes || "";
+
       const noteClean = cleanText(job.note);
       const rawJd = job.jd && job.jd.trim()
         ? job.jd
@@ -1017,6 +1187,79 @@
       document.getElementById("jdModal").classList.remove("open");
       document.body.style.overflow = "";
     }
+    function saveCrmField(field, val) {
+      if (!activeJdJob) return;
+      const id = activeJdJob.id;
+      const state = loadState();
+      if (!state[id]) state[id] = {};
+      state[id][field] = val;
+      if (field === "stage") {
+        const appliedStages = ["Applied", "Recruiter Call", "Interview", "Offer", "Rejected"];
+        if (val === "Saved") {
+          state[id].saved = true;
+          state[id].applied = false;
+        } else if (appliedStages.includes(val)) {
+          if (!state[id].applied) {
+            state[id].applied = true;
+            state[id].appliedAt = new Date().toISOString();
+            state[id].appliedSnapshot = {
+              fingerprint: jobFingerprint(activeJdJob),
+              title: activeJdJob.title,
+              company: activeJdJob.company,
+              location: activeJdJob.location,
+              match: activeJdJob.match || 0,
+              url: activeJdJob.url || ""
+            };
+          }
+          showBanner(`✓ Stage updated to "${val}" for ${activeJdJob.company}`, false);
+        } else if (val === "New") {
+          state[id].applied = false;
+          state[id].saved = false;
+        }
+      }
+      saveState(state);
+      render();
+    }
+    document.getElementById("crmStage").addEventListener("change", e => saveCrmField("stage", e.target.value));
+    document.getElementById("crmFollowUp").addEventListener("change", e => {
+      saveCrmField("followUp", e.target.value);
+      showToast("Follow-up saved");
+    });
+    document.getElementById("crmNotes").addEventListener("input", e => saveCrmField("notes", e.target.value));
+
+    function exportCsv() {
+      const state = loadState();
+      const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const rows = [["Stage", "Match %", "Job Title", "Company", "Location", "Source", "Follow-Up", "Date Added", "Apply URL", "Private Notes"]];
+      allJobs.forEach(j => {
+        const st = state[j.id] || {};
+        rows.push([
+          deriveStage(st),
+          j.match || 0,
+          j.title || "",
+          j.company || "",
+          j.location || "",
+          getSourceLabel(j),
+          st.followUp || "",
+          j.date || "",
+          j.url || "",
+          st.notes || ""
+        ]);
+      });
+      const csv = rows.map(r => r.map(esc).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `job-hunter-tracker-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Tracker exported as CSV!");
+    }
+    document.getElementById("exportCsvBtn").addEventListener("click", exportCsv);
+
     document.getElementById("jdClose").addEventListener("click", closeJd);
     document.getElementById("jdModal").addEventListener("click", e => {
       if (e.target.id === "jdModal") closeJd();
@@ -1036,6 +1279,7 @@
       state[id][type] = next;
       if (type === "applied") {
         if (next) {
+          state[id].stage = "Applied";
           state[id].appliedAt = new Date().toISOString();
           state[id].appliedSnapshot = {
             fingerprint: jobFingerprint(job),
@@ -1047,10 +1291,13 @@
           };
           showBanner(`✓ Marked "${job.title}" at ${job.company} as Applied`, false);
         } else {
+          state[id].stage = state[id].saved ? "Saved" : "New";
           delete state[id].appliedAt;
           delete state[id].appliedSnapshot;
           showBanner(`Removed Applied mark for "${job.title}"`, false);
         }
+      } else if (type === "saved" && !state[id].applied) {
+        state[id].stage = next ? "Saved" : "New";
       }
       saveState(state);
       render();
@@ -1083,9 +1330,9 @@
       const q = document.getElementById("searchBox").value.trim().toLowerCase();
       const filtered = allJobs.filter(j => {
         const src = getSourceLabel(j);
-        const hay = `${j.title} ${j.company} ${j.location} ${src} ${j.note} ${j.jd || ""}`.toLowerCase();
-        if (q && !hay.includes(q)) return false;
         const st = state[j.id] || {};
+        const hay = `${j.title} ${j.company} ${j.location} ${src} ${j.note} ${j.jd || ""} ${st.notes || ""}`.toLowerCase();
+        if (q && !hay.includes(q)) return false;
         switch (currentFilter) {
           case "high": return (j.match || 0) >= 80;
           case "pune": return (j.city_group || j.location || "").toLowerCase().includes("pune");
@@ -1113,6 +1360,8 @@
         const st = state[j.id] || {};
         const src = getSourceLabel(j);
         const changed = isChangedAfterApply(j, st);
+        const stage = deriveStage(st);
+        const due = isFollowUpDue(st);
         const [avBg, avFg] = avatarColors(j.company);
         const exp = extractExp(j);
         const ctc = extractCtc(j);
@@ -1142,6 +1391,9 @@
           <div class="card-tags">
             <span class="tag tag-source">${escapeHtml(src)}</span>
             <span class="tag">🕒 ${escapeHtml(j.date)}</span>
+            ${["Recruiter Call", "Interview", "Offer", "Rejected"].includes(stage) ? `<span class="stage-pill">${escapeHtml(stage)}</span>` : ""}
+            ${due ? `<span class="badge-changed">🔔 Follow up</span>` : ""}
+            ${st.notes ? `<span class="tag">📝 Note</span>` : ""}
             ${changed ? `<span class="badge-changed">⚠ Updated after apply</span>` : ""}
             ${skills.map(sk => `<span class="tag">${escapeHtml(sk)}</span>`).join("")}
           </div>
