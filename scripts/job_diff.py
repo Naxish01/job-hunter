@@ -77,7 +77,11 @@ def main() -> None:
                 })
 
     if not new_high_matches and not changed_jobs:
-        print("No diffs detected (no new 80%+ matches or JD/metadata changes).")
+        if curr_jobs != prev_data.get("jobs", []):
+            shutil.copyfile(CURR_FILE, PREV_FILE)
+            print("Synced data/jobs.prev.json (no 80%+ new matches or JD/metadata changes).")
+        else:
+            print("No diffs detected (no new 80%+ matches or JD/metadata changes).")
         return
 
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")

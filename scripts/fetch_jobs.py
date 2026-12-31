@@ -214,11 +214,24 @@ def city_group(loc: str) -> str:
     return "India"
 
 
+def clean_cell(val, default: str = "") -> str:
+    if val is None:
+        return default
+    s = str(val).strip()
+    if not s or s.lower() == "nan":
+        return default
+    return s
+
+
 def score_job(title: str, company: str, desc: str, loc: str) -> int:
     text = f"{title} {company} {desc}".lower()
     score = 45
     for kw, pts in POSITIVE_KEYWORDS.items():
-        if kw in text:
+        if len(kw) <= 5 and " " not in kw:
+            matched = bool(re.search(rf"\b{re.escape(kw)}\b", text))
+        else:
+            matched = kw in text
+        if matched:
             score += pts
     min_yrs = extract_min_years(f"{title} {desc}")
     if min_yrs is not None and min_yrs <= 3.2:
@@ -259,15 +272,12 @@ def fetch_with_jobspy() -> list[dict]:
             continue
 
         for _, row in df.iterrows():
-            title = str(row.get("title") or "").strip()
-            company = str(row.get("company") or "Employer").strip()
-            url = str(row.get("job_url") or "").strip()
-            loc = str(row.get("location") or location).strip()
-            raw_desc = row.get("description")
-            desc = "" if raw_desc is None else str(raw_desc).strip()
-            if desc.lower() == "nan":
-                desc = ""
-            site = normalize_source(str(row.get("site") or "Job Board"), url)
+            title = clean_cell(row.get("title"))
+            company = clean_cell(row.get("company"), "Employer")
+            url = clean_cell(row.get("job_url"))
+            loc = clean_cell(row.get("location"), location)
+            desc = clean_cell(row.get("description"))
+            site = normalize_source(clean_cell(row.get("site"), "Job Board"), url)
             if not title or not url:
                 continue
             if is_excluded(title, company, desc, url, site):

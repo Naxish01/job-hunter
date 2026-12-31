@@ -461,10 +461,34 @@
     }
     .card-sub-actions {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 7px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
       padding-top: 8px;
       border-top: 1px dashed var(--border);
+    }
+    .btn-remove { color: var(--muted); }
+    .btn-remove:active { background: var(--amber-bg); color: var(--amber-fg); }
+    .banner-undo {
+      border: 1px solid currentColor !important;
+      border-radius: 999px !important;
+      padding: 3px 10px !important;
+      font-size: 0.74rem !important;
+      font-weight: 700 !important;
+      margin-left: 8px;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+    }
+    .pill-foryou {
+      background: #f3e8ff;
+      color: #7e22ce;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    @media (prefers-color-scheme: dark) {
+      .pill-foryou { background: #3b1d5e; color: #d8b4fe; }
     }
     .btn {
       display: inline-flex;
@@ -1212,10 +1236,12 @@
       if (!state[id]) state[id] = {};
       state[id][field] = val;
       if (field === "stage") {
-        const appliedStages = ["Applied", "Recruiter Call", "Interview", "Offer", "Rejected"];
+        const appliedStages = ["Applied", "Recruiter Call", "Interview", "Offer"];
         if (val === "Saved") {
           state[id].saved = true;
           state[id].applied = false;
+          delete state[id].appliedAt;
+          delete state[id].appliedSnapshot;
         } else if (appliedStages.includes(val)) {
           if (!state[id].applied) {
             state[id].applied = true;
@@ -1225,14 +1251,22 @@
               title: activeJdJob.title,
               company: activeJdJob.company,
               location: activeJdJob.location,
-              match: activeJdJob.match || 0,
+              city_group: activeJdJob.city_group || "",
+              match: Number(activeJdJob.match || 0),
               url: activeJdJob.url || ""
             };
           }
           showBanner(`✓ Stage updated to "${val}" for ${activeJdJob.company}`, false);
+        } else if (val === "Rejected") {
+          state[id].hidden = true;
+          state[id].hiddenAt = new Date().toISOString();
+          state[id].hiddenReason = "rejected";
+          showBanner(`Marked "${activeJdJob.title}" as Rejected and hidden from feed`, false);
         } else if (val === "New") {
           state[id].applied = false;
           state[id].saved = false;
+          delete state[id].appliedAt;
+          delete state[id].appliedSnapshot;
         }
       }
       saveState(state);
@@ -1247,7 +1281,11 @@
 
     function exportCsv() {
       const state = loadState();
-      const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const esc = v => {
+        let s = String(v ?? "");
+        if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+        return `"${s.replace(/"/g, '""')}"`;
+      };
       const rows = [["Stage", "Applied Date", "Match %", "Job Title", "Company", "Location", "Source", "Follow-Up", "Date Added", "Apply URL", "Private Notes"]];
       const seenIds = new Set();
       allJobs.forEach(j => {
@@ -1256,7 +1294,7 @@
         rows.push([
           deriveStage(st),
           st.appliedAt ? st.appliedAt.slice(0, 10) : "",
-          j.match || 0,
+          Number(j.match || 0),
           j.title || "",
           j.company || "",
           j.location || "",
@@ -1285,7 +1323,7 @@
           st.notes || ""
         ]);
       });
-      const csv = rows.map(r => r.map(esc).join(",")).join("\n");
+      const csv = "\uFEFF" + rows.map(r => r.map(esc).join(",")).join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -1328,14 +1366,28 @@
       reader.onload = () => {
         try {
           const parsed = JSON.parse(String(reader.result || "{}"));
-          const incoming = parsed && parsed.state && typeof parsed.state === "object" ? parsed.state : parsed;
-          if (!incoming || typeof incoming !== "object" || Array.isArray(incoming)) {
+          if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
             throw new Error("Invalid backup format");
           }
-          const merged = { ...loadState(), ...incoming };
+          if (Array.isArray(parsed.jobs) || Array.isArray(parsed.live_trackers)) {
+            throw new Error("That looks like jobs.json, not a backup file");
+          }
+          const incoming = parsed.state && typeof parsed.state === "object" && !Array.isArray(parsed.state)
+            ? parsed.state
+            : parsed;
+          const sanitized = {};
+          let count = 0;
+          Object.entries(incoming).forEach(([k, v]) => {
+            if (v && typeof v === "object" && !Array.isArray(v)) {
+              sanitized[k] = v;
+              count++;
+            }
+          });
+          if (count === 0) throw new Error("No valid entries found");
+          const merged = { ...loadState(), ...sanitized };
           saveState(merged);
           render();
-          showBanner(`✓ Backup restored (${Object.keys(incoming).length} tracked entries merged).`, false);
+          showBanner(`✓ Backup restored (${count} tracked entries merged).`, false);
         } catch {
           showBanner("⚠ Could not read backup file — please choose a valid job-hunter JSON backup.", true);
         }
@@ -1431,7 +1483,8 @@
           CV_SKILLS.forEach(s => {
             if (s.keys.some(k => text.includes(k))) posSkills[s.label] = (posSkills[s.label] || 0) + weight;
           });
-        } else if (isNeg) {
+        }
+        if (isNeg) {
           negCount++;
           if (co) negCompanies[co] = (negCompanies[co] || 0) + 1;
           CV_SKILLS.forEach(s => {
