@@ -1,0 +1,43 @@
+name: Job Diff Check
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  diff-jobs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Sync root jobs.json to data/jobs.json if newer
+        run: |
+          mkdir -p data
+          if [ -f jobs.json ]; then
+            cp jobs.json data/jobs.json
+          fi
+
+      - name: Run diff check
+        run: python scripts/job_diff.py
+
+      - name: Commit only when diffs exist
+        run: |
+          git add data/jobs.json data/jobs.prev.json data/changelog.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore: update job diff changelog"
+            git push
+          fi

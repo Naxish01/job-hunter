@@ -237,6 +237,7 @@
       background: var(--surface);
       color: var(--text);
       cursor: pointer;
+      touch-action: manipulation;
     }
     .btn-primary {
       background: var(--primary);
@@ -246,6 +247,49 @@
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-active-saved { background: var(--amber-bg); color: var(--amber-fg); border-color: transparent; }
     .btn-active-applied { background: var(--green-bg); color: var(--green-fg); border-color: transparent; }
+    .status-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      margin: 0 0 12px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: var(--green-bg);
+      color: var(--green-fg);
+      border: 1px solid transparent;
+    }
+    .status-banner.warn {
+      background: var(--amber-bg);
+      color: var(--amber-fg);
+    }
+    .status-banner.show { display: flex; }
+    .status-banner button {
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 6px;
+      flex: 0 0 auto;
+      touch-action: manipulation;
+    }
+    .badge-changed {
+      background: var(--amber-bg);
+      color: var(--amber-fg);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .jd-md h3, .jd-md h4 { margin: 12px 0 6px; font-size: 0.95rem; }
+    .jd-md p { margin: 0 0 10px; }
+    .jd-md ul { margin: 0 0 10px; padding-left: 18px; }
+    .jd-md li { margin-bottom: 4px; }
+    .jd-md hr { border: none; border-top: 1px solid var(--border); margin: 12px 0; }
     .empty {
       text-align: center;
       color: var(--muted);
@@ -361,6 +405,10 @@
   </header>
 
   <main class="container">
+    <div id="statusBanner" class="status-banner" role="status" aria-live="polite">
+      <span id="statusBannerText"></span>
+      <button type="button" id="statusBannerClose" aria-label="Dismiss">×</button>
+    </div>
     <div class="stats">
       <div class="stat"><div class="num" id="statTotal">0</div><div class="lbl">Jobs</div></div>
       <div class="stat"><div class="num" id="statHigh">0</div><div class="lbl">80%+ Fit</div></div>
@@ -447,22 +495,107 @@
     }
     function cleanText(s) {
       return String(s || "")
-        .replace(/\*\*|__/g, "")
+        .replace(/\*\*|__|[*`]+/g, "")
         .replace(/^#{1,6}\s*/gm, "")
-        .replace(/-{4,}|={4,}/g, "")
+        .replace(/-{3,}|={3,}/g, "")
+        .replace(/[ \t]+/g, " ")
         .replace(/\n{3,}/g, "\n\n")
         .trim();
     }
+    function formatInlineMd(escapedLine) {
+      return escapedLine
+        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/__(.+?)__/g, "<strong>$1</strong>")
+        .replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
+    }
+    function renderMarkdown(raw) {
+      const lines = String(raw || "").replace(/\r\n?/g, "\n").split("\n");
+      const out = [];
+      let inList = false;
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (!trimmed) {
+          if (inList) { out.push("</ul>"); inList = false; }
+          continue;
+        }
+        if (/^[-=*_]{3,}$/.test(trimmed)) {
+          if (inList) { out.push("</ul>"); inList = false; }
+          out.push("<hr>");
+          continue;
+        }
+        const hMatch = trimmed.match(/^#{1,6}\s+(.+)$/);
+        if (hMatch) {
+          if (inList) { out.push("</ul>"); inList = false; }
+          out.push(`<h3>${formatInlineMd(escapeHtml(hMatch[1]))}</h3>`);
+          continue;
+        }
+        const liMatch = trimmed.match(/^[-*•]\s+(.+)$/);
+        if (liMatch) {
+          if (!inList) { out.push("<ul>"); inList = true; }
+          out.push(`<li>${formatInlineMd(escapeHtml(liMatch[1]))}</li>`);
+          continue;
+        }
+        if (inList) { out.push("</ul>"); inList = false; }
+        out.push(`<p>${formatInlineMd(escapeHtml(trimmed))}</p>`);
+      }
+      if (inList) out.push("</ul>");
+      return out.join("");
+    }
+    function getSourceLabel(job) {
+      const u = String(job.url || "").toLowerCase();
+      if (u.includes("indeed.")) return "Indeed";
+      if (u.includes("naukri.")) return "Naukri";
+      if (u.includes("linkedin.")) return job.source === "LinkedIn Post" ? "LinkedIn Post" : "LinkedIn";
+      const s = String(job.source || "").trim();
+      if (s.toLowerCase() === "linkedin") return "LinkedIn";
+      return s || "Company Careers";
+    }
+    function applyButtonText(source) {
+      if (source === "Indeed") return "Apply on Indeed ↗";
+      if (source === "Naukri") return "Apply on Naukri ↗";
+      if (source === "LinkedIn" || source === "LinkedIn Post") return "Apply on LinkedIn ↗";
+      return "Apply Now ↗";
+    }
+    function jobFingerprint(job) {
+      const fields = ["title", "company", "location", "match", "url", "note", "jd"];
+      const payload = fields.map(f => String(job[f] ?? "").trim()).join("|");
+      let h = 2166136261;
+      for (let i = 0; i < payload.length; i++) {
+        h ^= payload.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(16).padStart(8, "0") + "_" + payload.length;
+    }
+    function isChangedAfterApply(job, st) {
+      if (!st || !st.applied || !st.appliedSnapshot || !st.appliedSnapshot.fingerprint) return false;
+      return st.appliedSnapshot.fingerprint !== jobFingerprint(job);
+    }
+    let bannerTimer = null;
+    function showBanner(msg, isWarn) {
+      const el = document.getElementById("statusBanner");
+      const txt = document.getElementById("statusBannerText");
+      txt.textContent = msg;
+      el.classList.toggle("warn", !!isWarn);
+      el.classList.add("show");
+      if (bannerTimer) clearTimeout(bannerTimer);
+      if (!isWarn) {
+        bannerTimer = setTimeout(() => el.classList.remove("show"), 5000);
+      }
+    }
+    document.getElementById("statusBannerClose").addEventListener("click", () => {
+      document.getElementById("statusBanner").classList.remove("show");
+    });
     function copyPrompt(job) {
       const parts = [
         `Write a short, confident 5-line application email / LinkedIn message for the role below using my CV.`,
         `Role: ${job.title}`,
         `Company: ${job.company}`,
         `Location: ${job.location}`,
+        `Source: ${getSourceLabel(job)}`,
         `Highlight: 4 yrs finance experience (3+ yrs Mutual Fund Reporting, MFMH, NAV, GAAP, regulatory filings, Bloomberg Terminal), MBA Finance (AMU), Immediate Joiner, open to relocate to Pune.`
       ];
       if (job.jd) {
-        parts.push("", "Job Description:", job.jd.slice(0, 1800));
+        parts.push("", "Job Description:", cleanText(job.jd).slice(0, 1800));
       }
       navigator.clipboard.writeText(parts.join("\n")).then(() => {
         showToast("Copied! Paste into Gemini Pro app");
@@ -472,19 +605,29 @@
     }
     function openJd(job) {
       activeJdJob = job;
+      const st = loadState()[job.id] || {};
+      const src = getSourceLabel(job);
+      const changed = isChangedAfterApply(job, st);
       document.getElementById("jdTitle").textContent = job.title || "Job Description";
       document.getElementById("jdSub").textContent = job.company || "";
       document.getElementById("jdMeta").innerHTML = `
         <span class="${badgeClass(job.match || 0)}">${job.match || 0}% Match</span>
         <span class="tag">📍 ${escapeHtml(job.location)}</span>
-        <span class="tag">${escapeHtml(job.source)}</span>
+        <span class="tag">${escapeHtml(src)}</span>
         <span class="tag">🕒 ${escapeHtml(job.date)}</span>
+        ${changed ? `<span class="badge-changed">⚠ Updated after apply</span>` : ""}
       `;
-      const fallback = job.note
-        ? `${cleanText(job.note)}\n\n(Full text isn't stored for this link yet — tap "Apply Now ↗" to read the full posting directly on the company/job site.)`
-        : `No saved description yet — tap "Apply Now ↗" to read the full posting directly.`;
-      document.getElementById("jdText").textContent = job.jd && job.jd.trim() ? cleanText(job.jd) : fallback;
-      document.getElementById("jdApply").href = job.url || "#";
+      const rawJd = job.jd && job.jd.trim()
+        ? job.jd
+        : (job.note
+          ? `${job.note}\n\n*(Full JD isn't stored for this link yet — tap "${applyButtonText(src)}" to read the complete posting.)*`
+          : `No saved description yet — tap "${applyButtonText(src)}" to read the full posting directly.`);
+      const jdEl = document.getElementById("jdText");
+      jdEl.className = "jd-md";
+      jdEl.innerHTML = renderMarkdown(rawJd);
+      const applyBtn = document.getElementById("jdApply");
+      applyBtn.href = job.url || "#";
+      applyBtn.textContent = applyButtonText(src);
       document.getElementById("jdModal").classList.add("open");
       document.body.style.overflow = "hidden";
     }
@@ -502,10 +645,30 @@
     document.getElementById("jdCopy").addEventListener("click", () => {
       if (activeJdJob) copyPrompt(activeJdJob);
     });
-    function toggleStatus(id, type) {
+    function toggleStatus(job, type) {
+      const id = job.id;
       const state = loadState();
       if (!state[id]) state[id] = {};
-      state[id][type] = !state[id][type];
+      const next = !state[id][type];
+      state[id][type] = next;
+      if (type === "applied") {
+        if (next) {
+          state[id].appliedAt = new Date().toISOString();
+          state[id].appliedSnapshot = {
+            fingerprint: jobFingerprint(job),
+            title: job.title,
+            company: job.company,
+            location: job.location,
+            match: job.match || 0,
+            url: job.url || ""
+          };
+          showBanner(`✓ Marked "${job.title}" at ${job.company} as Applied`, false);
+        } else {
+          delete state[id].appliedAt;
+          delete state[id].appliedSnapshot;
+          showBanner(`Removed Applied mark for "${job.title}"`, false);
+        }
+      }
       saveState(state);
       render();
     }
@@ -523,16 +686,17 @@
       const state = loadState();
       const q = document.getElementById("searchBox").value.trim().toLowerCase();
       const filtered = allJobs.filter(j => {
-        const hay = `${j.title} ${j.company} ${j.location} ${j.source} ${j.note} ${j.jd || ""}`.toLowerCase();
+        const src = getSourceLabel(j);
+        const hay = `${j.title} ${j.company} ${j.location} ${src} ${j.note} ${j.jd || ""}`.toLowerCase();
         if (q && !hay.includes(q)) return false;
         const st = state[j.id] || {};
         switch (currentFilter) {
           case "high": return (j.match || 0) >= 80;
           case "pune": return (j.city_group || j.location || "").toLowerCase().includes("pune");
           case "ncr": return /delhi|ncr|gurugram|gurgaon|noida/i.test(j.city_group || j.location || "");
-          case "naukri": return (j.source || "").toLowerCase().includes("naukri");
-          case "linkedin": return (j.source || "").toLowerCase().includes("linkedin");
-          case "company": return (j.source || "").toLowerCase().includes("company");
+          case "naukri": return src.toLowerCase().includes("naukri");
+          case "linkedin": return src.toLowerCase().includes("linkedin");
+          case "company": return src.toLowerCase().includes("company");
           case "saved": return !!st.saved;
           case "applied": return !!st.applied;
           default: return true;
@@ -548,6 +712,8 @@
       list.innerHTML = "";
       filtered.forEach(j => {
         const st = state[j.id] || {};
+        const src = getSourceLabel(j);
+        const changed = isChangedAfterApply(j, st);
         const card = document.createElement("article");
         card.className = "job-card";
         card.innerHTML = `
@@ -560,12 +726,13 @@
           </div>
           <div class="meta">
             <span class="tag">📍 ${escapeHtml(j.location)}</span>
-            <span class="tag">${escapeHtml(j.source)}</span>
+            <span class="tag">${escapeHtml(src)}</span>
             <span class="tag">🕒 ${escapeHtml(j.date)}</span>
+            ${changed ? `<span class="badge-changed">⚠ Updated after apply</span>` : ""}
           </div>
           ${j.note ? `<p class="note">${escapeHtml(cleanText(j.note))}</p>` : ""}
           <div class="actions">
-            <a class="btn btn-primary" href="${escapeHtml(j.url)}" target="_blank" rel="noopener">Apply Now ↗</a>
+            <a class="btn btn-primary" href="${escapeHtml(j.url)}" target="_blank" rel="noopener">${escapeHtml(applyButtonText(src))}</a>
             <button type="button" class="btn" data-copy>Copy for Gemini</button>
           </div>
           <div class="sub-actions">
@@ -576,8 +743,8 @@
         `;
         card.querySelector("[data-copy]").addEventListener("click", () => copyPrompt(j));
         card.querySelector("[data-jd]").addEventListener("click", () => openJd(j));
-        card.querySelector("[data-save]").addEventListener("click", () => toggleStatus(j.id, "saved"));
-        card.querySelector("[data-apply]").addEventListener("click", () => toggleStatus(j.id, "applied"));
+        card.querySelector("[data-save]").addEventListener("click", () => toggleStatus(j, "saved"));
+        card.querySelector("[data-apply]").addEventListener("click", () => toggleStatus(j, "applied"));
         list.appendChild(card);
       });
     }
@@ -592,27 +759,43 @@
     });
     document.getElementById("searchBox").addEventListener("input", render);
 
+    function checkChangedAfterApply() {
+      const state = loadState();
+      const changed = allJobs.filter(j => isChangedAfterApply(j, state[j.id]));
+      if (changed.length > 0) {
+        showBanner(`⚠ ${changed.length} applied job${changed.length > 1 ? "s" : ""} updated since you applied — check the yellow badge.`, true);
+      }
+    }
+
+    function applyLoadedData(data, showMsg) {
+      allJobs = (data.jobs || []).sort((a, b) => (b.match || 0) - (a.match || 0));
+      document.getElementById("updatedAt").textContent =
+        `Pune & Delhi NCR · Updated ${data.updated_at || "recently"}`;
+      const liveWrap = document.getElementById("liveLinks");
+      liveWrap.innerHTML = "";
+      (data.live_trackers || []).forEach(t => {
+        const a = document.createElement("a");
+        a.className = "live-link";
+        a.href = t.url;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.innerHTML = `${escapeHtml(t.label)} <span>Open ↗</span>`;
+        liveWrap.appendChild(a);
+      });
+      render();
+      checkChangedAfterApply();
+      if (showMsg) showToast("Jobs refreshed!");
+    }
+
     function loadJobs(showMsg) {
-      fetch("./jobs.json?t=" + Date.now(), { cache: "no-store" })
-        .then(r => r.json())
-        .then(data => {
-          allJobs = (data.jobs || []).sort((a, b) => (b.match || 0) - (a.match || 0));
-          document.getElementById("updatedAt").textContent =
-            `Pune & Delhi NCR · Updated ${data.updated_at || "recently"}`;
-          const liveWrap = document.getElementById("liveLinks");
-          liveWrap.innerHTML = "";
-          (data.live_trackers || []).forEach(t => {
-            const a = document.createElement("a");
-            a.className = "live-link";
-            a.href = t.url;
-            a.target = "_blank";
-            a.rel = "noopener";
-            a.innerHTML = `${escapeHtml(t.label)} <span>Open ↗</span>`;
-            liveWrap.appendChild(a);
-          });
-          render();
-          if (showMsg) showToast("Jobs refreshed!");
+      const bust = Date.now();
+      fetch("./data/jobs.json?t=" + bust, { cache: "no-store" })
+        .then(r => {
+          if (!r.ok) throw new Error("data/jobs.json unavailable");
+          return r.json();
         })
+        .catch(() => fetch("./jobs.json?t=" + bust, { cache: "no-store" }).then(r => r.json()))
+        .then(data => applyLoadedData(data, showMsg))
         .catch(() => {
           document.getElementById("updatedAt").textContent = "Could not load jobs.json";
         });

@@ -164,6 +164,24 @@ def fetch_with_jobspy() -> list[dict]:
     return results
 
 
+def normalize_source(raw: str, url: str) -> str:
+    low_url = (url or "").lower()
+    if "indeed." in low_url:
+        return "Indeed"
+    if "naukri." in low_url:
+        return "Naukri"
+    if "linkedin." in low_url:
+        return "LinkedIn"
+    low = (raw or "").strip().lower()
+    if low == "linkedin":
+        return "LinkedIn"
+    if low == "indeed":
+        return "Indeed"
+    if low == "naukri":
+        return "Naukri"
+    return raw.strip() or "Company Careers"
+
+
 def main() -> None:
     if JOBS_FILE.exists():
         data = json.loads(JOBS_FILE.read_text(encoding="utf-8"))
@@ -171,6 +189,8 @@ def main() -> None:
         data = {"jobs": [], "live_trackers": []}
 
     existing = data.get("jobs", [])
+    for j in existing:
+        j["source"] = normalize_source(j.get("source", ""), j.get("url", ""))
     seen_urls = {j.get("url", "").strip() for j in existing}
     seen_pairs = {
         (j.get("company", "").strip().lower(), j.get("title", "").strip().lower())
@@ -180,6 +200,7 @@ def main() -> None:
     fetched = fetch_with_jobspy()
     added = 0
     for job in fetched:
+        job["source"] = normalize_source(job.get("source", ""), job.get("url", ""))
         pair = (job["company"].strip().lower(), job["title"].strip().lower())
         if job["url"] in seen_urls or pair in seen_pairs:
             continue
@@ -193,7 +214,11 @@ def main() -> None:
     data["jobs"] = existing[:60]
     data["updated_at"] = UPDATED_STR
 
-    JOBS_FILE.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    out_text = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+    JOBS_FILE.write_text(out_text, encoding="utf-8")
+    data_dir = ROOT / "data"
+    data_dir.mkdir(parents=True, exist_ok=True)
+    (data_dir / "jobs.json").write_text(out_text, encoding="utf-8")
     print(f"Done. Added {added} new jobs. Total stored: {len(data['jobs'])}.")
 
 
