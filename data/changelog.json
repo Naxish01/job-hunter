@@ -1,59 +1,32 @@
 {
-  "updated_at": "2026-12-31T23:24:06Z",
+  "updated_at": "2027-01-01T19:43:00Z",
   "new_high_matches": [
     {
-      "id": "b6506442ef1f",
-      "title": "Fund Servicing Analyst",
+      "id": "e46fb608d94f",
+      "title": "Analyst I- Portfolio Accounting",
+      "company": "Revantage, A Blackstone Portfolio Company",
+      "location": "Bengaluru, Karnataka, India",
+      "match": 98,
+      "source": "LinkedIn",
+      "url": "https://www.linkedin.com/jobs/view/4467950791"
+    },
+    {
+      "id": "4fc4398b4652",
+      "title": "India Branch - Fixed Income & Derivatives Operations  Associate",
       "company": "JPMorganChase",
       "location": "Mumbai, Maharashtra, India",
       "match": 98,
       "source": "LinkedIn",
-      "url": "https://www.linkedin.com/jobs/view/4507500281"
+      "url": "https://www.linkedin.com/jobs/view/4507801975"
     },
     {
-      "id": "d62f70874c90",
-      "title": "Associate - Fixed Income APAC",
-      "company": "BNP Paribas",
-      "location": "Mumbai, Maharashtra, India",
-      "match": 98,
-      "source": "LinkedIn",
-      "url": "https://www.linkedin.com/jobs/view/4499287194"
-    },
-    {
-      "id": "19ee37b3e514",
-      "title": "trade capture",
-      "company": "Selections HR Services Private Limited",
-      "location": "Pune District, Maharashtra, India",
-      "match": 97,
-      "source": "LinkedIn",
-      "url": "https://www.linkedin.com/jobs/view/4507031254"
-    },
-    {
-      "id": "2a03cdba30ba",
-      "title": "Team Head, CA & Income Processing",
-      "company": "Avaloq",
+      "id": "f88621cf3767",
+      "title": "FX Product Controller",
+      "company": "UBS",
       "location": "Pune Division, Maharashtra, India",
-      "match": 91,
+      "match": 95,
       "source": "LinkedIn",
-      "url": "https://www.linkedin.com/jobs/view/4505082450"
-    },
-    {
-      "id": "7b8996b389e1",
-      "title": "Senior Associate - SaT - National - SaT - TCF - Capital and Debt Advisory - New Delhi",
-      "company": "EY",
-      "location": "Delhi, India",
-      "match": 89,
-      "source": "LinkedIn",
-      "url": "https://www.linkedin.com/jobs/view/4491147486"
-    },
-    {
-      "id": "eefc7d618f95",
-      "title": "Trade Lifecycle Analyst",
-      "company": "JPMorganChase",
-      "location": "Mumbai, Maharashtra, India",
-      "match": 85,
-      "source": "LinkedIn",
-      "url": "https://www.linkedin.com/jobs/view/4507008330"
+      "url": "https://www.linkedin.com/jobs/view/4505877539"
     }
   ],
   "changed_jobs": []
