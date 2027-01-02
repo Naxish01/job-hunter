@@ -1,23 +1,14 @@
 {
-  "updated_at": "2027-01-02T05:48:00Z",
+  "updated_at": "2027-01-02T13:26:39Z",
   "new_high_matches": [
     {
-      "id": "5a7ec6c084fb",
-      "title": "Assistant manager - Valuation",
-      "company": "BNP Paribas",
-      "location": "Mumbai, Maharashtra, India",
-      "match": 98,
-      "source": "LinkedIn",
-      "url": "https://www.linkedin.com/jobs/view/4500429082"
-    },
-    {
-      "id": "0089061a968d",
-      "title": "Financial Operations Control Lead",
-      "company": "Millennium",
-      "location": "Bengaluru, Karnataka, India",
+      "id": "4dcc4179da76",
+      "title": "Specialist, OPS Data Management & Quantitative Analysis",
+      "company": "BNY",
+      "location": "Pune/Pimpri-Chinchwad Area",
       "match": 89,
       "source": "LinkedIn",
-      "url": "https://www.linkedin.com/jobs/view/4499736020"
+      "url": "https://www.linkedin.com/jobs/view/4500415378"
     }
   ],
   "changed_jobs": []
