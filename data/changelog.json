@@ -1,32 +1,23 @@
 {
-  "updated_at": "2027-01-01T19:43:00Z",
+  "updated_at": "2027-01-02T05:48:00Z",
   "new_high_matches": [
     {
-      "id": "e46fb608d94f",
-      "title": "Analyst I- Portfolio Accounting",
-      "company": "Revantage, A Blackstone Portfolio Company",
-      "location": "Bengaluru, Karnataka, India",
-      "match": 98,
-      "source": "LinkedIn",
-      "url": "https://www.linkedin.com/jobs/view/4467950791"
-    },
-    {
-      "id": "4fc4398b4652",
-      "title": "India Branch - Fixed Income & Derivatives Operations  Associate",
-      "company": "JPMorganChase",
+      "id": "5a7ec6c084fb",
+      "title": "Assistant manager - Valuation",
+      "company": "BNP Paribas",
       "location": "Mumbai, Maharashtra, India",
       "match": 98,
       "source": "LinkedIn",
-      "url": "https://www.linkedin.com/jobs/view/4507801975"
+      "url": "https://www.linkedin.com/jobs/view/4500429082"
     },
     {
-      "id": "f88621cf3767",
-      "title": "FX Product Controller",
-      "company": "UBS",
-      "location": "Pune Division, Maharashtra, India",
-      "match": 95,
+      "id": "0089061a968d",
+      "title": "Financial Operations Control Lead",
+      "company": "Millennium",
+      "location": "Bengaluru, Karnataka, India",
+      "match": 89,
       "source": "LinkedIn",
-      "url": "https://www.linkedin.com/jobs/view/4505877539"
+      "url": "https://www.linkedin.com/jobs/view/4499736020"
     }
   ],
   "changed_jobs": []
